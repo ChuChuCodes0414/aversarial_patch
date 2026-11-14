@@ -1,0 +1,10 @@
+Device: cuda; training 3x3 patch
+Using cache found in /home/mathe/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+Epoch 1/5: train CE=0.202; validation ASR=6.55%; random control=2.76%
+Epoch 2/5: train CE=0.214; validation ASR=6.57%; random control=2.76%
+Epoch 3/5: train CE=0.216; validation ASR=6.55%; random control=2.76%
+Epoch 4/5: train CE=0.217; validation ASR=6.55%; random control=2.76%
+Epoch 5/5: train CE=0.215; validation ASR=6.55%; random control=2.76%
+Test clean accuracy: 92.59%; patched accuracy: 86.32%
+Test ASR: 8.52% (789/9259); random patch ASR: 4.40% (407/9259)
+Saved results to results/untargeted_3x3_seed42

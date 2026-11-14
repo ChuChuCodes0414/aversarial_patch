@@ -1,0 +1,194 @@
+{
+  "settings": {
+    "seed": 42,
+    "size": 7,
+    "epochs": 5,
+    "batch_size": 128,
+    "lr": 0.03,
+    "workers": 2,
+    "output": "results/ensemble_7x7_seed42"
+  },
+  "training_models": [
+    "cifar10_resnet20",
+    "cifar10_vgg11_bn"
+  ],
+  "held_out_model": "cifar10_mobilenetv2_x0_5",
+  "device": "cuda",
+  "history": [
+    {
+      "epoch": 1,
+      "train_mean_ce": 1.980096937561035,
+      "validation": {
+        "cifar10_resnet20": {
+          "total": 5000,
+          "clean_correct": 4996,
+          "patched_correct": 3839,
+          "attack_successes": 1158,
+          "control_successes": 316,
+          "clean_accuracy": 0.9992,
+          "patched_accuracy": 0.7678,
+          "untargeted_asr": 0.23178542834267413,
+          "random_patch_asr": 0.0632506004803843
+        },
+        "cifar10_vgg11_bn": {
+          "total": 5000,
+          "clean_correct": 5000,
+          "patched_correct": 1817,
+          "attack_successes": 3183,
+          "control_successes": 522,
+          "clean_accuracy": 1.0,
+          "patched_accuracy": 0.3634,
+          "untargeted_asr": 0.6366,
+          "random_patch_asr": 0.1044
+        }
+      }
+    },
+    {
+      "epoch": 2,
+      "train_mean_ce": 2.134131644100613,
+      "validation": {
+        "cifar10_resnet20": {
+          "total": 5000,
+          "clean_correct": 4996,
+          "patched_correct": 3824,
+          "attack_successes": 1173,
+          "control_successes": 316,
+          "clean_accuracy": 0.9992,
+          "patched_accuracy": 0.7648,
+          "untargeted_asr": 0.23478783026421138,
+          "random_patch_asr": 0.0632506004803843
+        },
+        "cifar10_vgg11_bn": {
+          "total": 5000,
+          "clean_correct": 5000,
+          "patched_correct": 1831,
+          "attack_successes": 3169,
+          "control_successes": 522,
+          "clean_accuracy": 1.0,
+          "patched_accuracy": 0.3662,
+          "untargeted_asr": 0.6338,
+          "random_patch_asr": 0.1044
+        }
+      }
+    },
+    {
+      "epoch": 3,
+      "train_mean_ce": 2.139152560128106,
+      "validation": {
+        "cifar10_resnet20": {
+          "total": 5000,
+          "clean_correct": 4996,
+          "patched_correct": 3832,
+          "attack_successes": 1165,
+          "control_successes": 316,
+          "clean_accuracy": 0.9992,
+          "patched_accuracy": 0.7664,
+          "untargeted_asr": 0.2331865492393915,
+          "random_patch_asr": 0.0632506004803843
+        },
+        "cifar10_vgg11_bn": {
+          "total": 5000,
+          "clean_correct": 5000,
+          "patched_correct": 1831,
+          "attack_successes": 3169,
+          "control_successes": 522,
+          "clean_accuracy": 1.0,
+          "patched_accuracy": 0.3662,
+          "untargeted_asr": 0.6338,
+          "random_patch_asr": 0.1044
+        }
+      }
+    },
+    {
+      "epoch": 4,
+      "train_mean_ce": 2.140594006813897,
+      "validation": {
+        "cifar10_resnet20": {
+          "total": 5000,
+          "clean_correct": 4996,
+          "patched_correct": 3827,
+          "attack_successes": 1170,
+          "control_successes": 316,
+          "clean_accuracy": 0.9992,
+          "patched_accuracy": 0.7654,
+          "untargeted_asr": 0.23418734987990392,
+          "random_patch_asr": 0.0632506004803843
+        },
+        "cifar10_vgg11_bn": {
+          "total": 5000,
+          "clean_correct": 5000,
+          "patched_correct": 1850,
+          "attack_successes": 3150,
+          "control_successes": 522,
+          "clean_accuracy": 1.0,
+          "patched_accuracy": 0.37,
+          "untargeted_asr": 0.63,
+          "random_patch_asr": 0.1044
+        }
+      }
+    },
+    {
+      "epoch": 5,
+      "train_mean_ce": 2.1311344195895723,
+      "validation": {
+        "cifar10_resnet20": {
+          "total": 5000,
+          "clean_correct": 4996,
+          "patched_correct": 3825,
+          "attack_successes": 1172,
+          "control_successes": 316,
+          "clean_accuracy": 0.9992,
+          "patched_accuracy": 0.765,
+          "untargeted_asr": 0.2345876701361089,
+          "random_patch_asr": 0.0632506004803843
+        },
+        "cifar10_vgg11_bn": {
+          "total": 5000,
+          "clean_correct": 5000,
+          "patched_correct": 1820,
+          "attack_successes": 3180,
+          "control_successes": 522,
+          "clean_accuracy": 1.0,
+          "patched_accuracy": 0.364,
+          "untargeted_asr": 0.636,
+          "random_patch_asr": 0.1044
+        }
+      }
+    }
+  ],
+  "test": {
+    "cifar10_resnet20": {
+      "total": 10000,
+      "clean_correct": 9259,
+      "patched_correct": 7119,
+      "attack_successes": 2299,
+      "control_successes": 798,
+      "clean_accuracy": 0.9259,
+      "patched_accuracy": 0.7119,
+      "untargeted_asr": 0.24829895237066638,
+      "random_patch_asr": 0.08618641321957014
+    },
+    "cifar10_vgg11_bn": {
+      "total": 10000,
+      "clean_correct": 9278,
+      "patched_correct": 3497,
+      "attack_successes": 5874,
+      "control_successes": 1290,
+      "clean_accuracy": 0.9278,
+      "patched_accuracy": 0.3497,
+      "untargeted_asr": 0.6331105841776244,
+      "random_patch_asr": 0.13903858590213408
+    },
+    "cifar10_mobilenetv2_x0_5": {
+      "total": 10000,
+      "clean_correct": 9312,
+      "patched_correct": 7920,
+      "attack_successes": 1542,
+      "control_successes": 1031,
+      "clean_accuracy": 0.9312,
+      "patched_accuracy": 0.792,
+      "untargeted_asr": 0.16559278350515463,
+      "random_patch_asr": 0.11071735395189003
+    }
+  }
+}
