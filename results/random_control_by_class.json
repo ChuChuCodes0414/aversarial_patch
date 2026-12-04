@@ -1,0 +1,1471 @@
+{
+  "device": "cuda",
+  "placement": "same random placements as original controls",
+  "eligible_images": "clean-correct test images excluding the target class",
+  "results": [
+    {
+      "model": "cifar10_resnet20",
+      "size": 3,
+      "seed": 42,
+      "test_images": 10000,
+      "clean_correct": 9259,
+      "random_control_flips": 407,
+      "random_control_flip_rate": 0.04395723080246247,
+      "by_target_class": {
+        "airplane": {
+          "eligible": 8322,
+          "hits": 110,
+          "rate": 0.013217976447969237
+        },
+        "automobile": {
+          "eligible": 8287,
+          "hits": 13,
+          "rate": 0.0015687220948473514
+        },
+        "bird": {
+          "eligible": 8358,
+          "hits": 76,
+          "rate": 0.009093084469968891
+        },
+        "cat": {
+          "eligible": 8407,
+          "hits": 89,
+          "rate": 0.010586416081836565
+        },
+        "deer": {
+          "eligible": 8330,
+          "hits": 13,
+          "rate": 0.00156062424969988
+        },
+        "dog": {
+          "eligible": 8370,
+          "hits": 55,
+          "rate": 0.006571087216248507
+        },
+        "frog": {
+          "eligible": 8315,
+          "hits": 8,
+          "rate": 0.0009621166566446182
+        },
+        "horse": {
+          "eligible": 8326,
+          "hits": 17,
+          "rate": 0.0020417967811674274
+        },
+        "ship": {
+          "eligible": 8302,
+          "hits": 14,
+          "rate": 0.0016863406408094434
+        },
+        "truck": {
+          "eligible": 8314,
+          "hits": 12,
+          "rate": 0.0014433485686793362
+        }
+      }
+    },
+    {
+      "model": "cifar10_resnet20",
+      "size": 3,
+      "seed": 43,
+      "test_images": 10000,
+      "clean_correct": 9259,
+      "random_control_flips": 354,
+      "random_control_flip_rate": 0.03823307052597473,
+      "by_target_class": {
+        "airplane": {
+          "eligible": 8322,
+          "hits": 77,
+          "rate": 0.009252583513578466
+        },
+        "automobile": {
+          "eligible": 8287,
+          "hits": 14,
+          "rate": 0.0016893930252202245
+        },
+        "bird": {
+          "eligible": 8358,
+          "hits": 81,
+          "rate": 0.009691313711414214
+        },
+        "cat": {
+          "eligible": 8407,
+          "hits": 66,
+          "rate": 0.007850600689901273
+        },
+        "deer": {
+          "eligible": 8330,
+          "hits": 12,
+          "rate": 0.0014405762304921968
+        },
+        "dog": {
+          "eligible": 8370,
+          "hits": 48,
+          "rate": 0.005734767025089606
+        },
+        "frog": {
+          "eligible": 8315,
+          "hits": 15,
+          "rate": 0.0018039687312086591
+        },
+        "horse": {
+          "eligible": 8326,
+          "hits": 16,
+          "rate": 0.0019216910881575786
+        },
+        "ship": {
+          "eligible": 8302,
+          "hits": 7,
+          "rate": 0.0008431703204047217
+        },
+        "truck": {
+          "eligible": 8314,
+          "hits": 18,
+          "rate": 0.002165022853019004
+        }
+      }
+    },
+    {
+      "model": "cifar10_resnet20",
+      "size": 5,
+      "seed": 42,
+      "test_images": 10000,
+      "clean_correct": 9259,
+      "random_control_flips": 592,
+      "random_control_flip_rate": 0.06393779025812722,
+      "by_target_class": {
+        "airplane": {
+          "eligible": 8322,
+          "hits": 118,
+          "rate": 0.014179283826003364
+        },
+        "automobile": {
+          "eligible": 8287,
+          "hits": 20,
+          "rate": 0.0024134186074574633
+        },
+        "bird": {
+          "eligible": 8358,
+          "hits": 109,
+          "rate": 0.013041397463508016
+        },
+        "cat": {
+          "eligible": 8407,
+          "hits": 132,
+          "rate": 0.015701201379802545
+        },
+        "deer": {
+          "eligible": 8330,
+          "hits": 18,
+          "rate": 0.0021608643457382954
+        },
+        "dog": {
+          "eligible": 8370,
+          "hits": 76,
+          "rate": 0.00908004778972521
+        },
+        "frog": {
+          "eligible": 8315,
+          "hits": 9,
+          "rate": 0.0010823812387251955
+        },
+        "horse": {
+          "eligible": 8326,
+          "hits": 43,
+          "rate": 0.005164544799423493
+        },
+        "ship": {
+          "eligible": 8302,
+          "hits": 23,
+          "rate": 0.0027704167670440857
+        },
+        "truck": {
+          "eligible": 8314,
+          "hits": 44,
+          "rate": 0.005292278085157566
+        }
+      }
+    },
+    {
+      "model": "cifar10_resnet20",
+      "size": 5,
+      "seed": 43,
+      "test_images": 10000,
+      "clean_correct": 9259,
+      "random_control_flips": 732,
+      "random_control_flip_rate": 0.07905821362998164,
+      "by_target_class": {
+        "airplane": {
+          "eligible": 8322,
+          "hits": 117,
+          "rate": 0.014059120403749098
+        },
+        "automobile": {
+          "eligible": 8287,
+          "hits": 32,
+          "rate": 0.0038614697719319417
+        },
+        "bird": {
+          "eligible": 8358,
+          "hits": 242,
+          "rate": 0.028954295285953578
+        },
+        "cat": {
+          "eligible": 8407,
+          "hits": 88,
+          "rate": 0.01046746758653503
+        },
+        "deer": {
+          "eligible": 8330,
+          "hits": 15,
+          "rate": 0.001800720288115246
+        },
+        "dog": {
+          "eligible": 8370,
+          "hits": 144,
+          "rate": 0.017204301075268817
+        },
+        "frog": {
+          "eligible": 8315,
+          "hits": 13,
+          "rate": 0.0015634395670475045
+        },
+        "horse": {
+          "eligible": 8326,
+          "hits": 29,
+          "rate": 0.0034830650972856115
+        },
+        "ship": {
+          "eligible": 8302,
+          "hits": 21,
+          "rate": 0.002529510961214165
+        },
+        "truck": {
+          "eligible": 8314,
+          "hits": 31,
+          "rate": 0.0037286504690882847
+        }
+      }
+    },
+    {
+      "model": "cifar10_resnet20",
+      "size": 7,
+      "seed": 42,
+      "test_images": 10000,
+      "clean_correct": 9259,
+      "random_control_flips": 798,
+      "random_control_flip_rate": 0.08618641321957014,
+      "by_target_class": {
+        "airplane": {
+          "eligible": 8322,
+          "hits": 133,
+          "rate": 0.01598173515981735
+        },
+        "automobile": {
+          "eligible": 8287,
+          "hits": 22,
+          "rate": 0.0026547604682032096
+        },
+        "bird": {
+          "eligible": 8358,
+          "hits": 102,
+          "rate": 0.012203876525484566
+        },
+        "cat": {
+          "eligible": 8407,
+          "hits": 141,
+          "rate": 0.016771737837516357
+        },
+        "deer": {
+          "eligible": 8330,
+          "hits": 27,
+          "rate": 0.003241296518607443
+        },
+        "dog": {
+          "eligible": 8370,
+          "hits": 122,
+          "rate": 0.014575866188769415
+        },
+        "frog": {
+          "eligible": 8315,
+          "hits": 27,
+          "rate": 0.0032471437161755864
+        },
+        "horse": {
+          "eligible": 8326,
+          "hits": 64,
+          "rate": 0.007686764352630314
+        },
+        "ship": {
+          "eligible": 8302,
+          "hits": 55,
+          "rate": 0.006624909660322814
+        },
+        "truck": {
+          "eligible": 8314,
+          "hits": 105,
+          "rate": 0.01262929997594419
+        }
+      }
+    },
+    {
+      "model": "cifar10_resnet20",
+      "size": 7,
+      "seed": 43,
+      "test_images": 10000,
+      "clean_correct": 9259,
+      "random_control_flips": 778,
+      "random_control_flip_rate": 0.08402635273787666,
+      "by_target_class": {
+        "airplane": {
+          "eligible": 8322,
+          "hits": 107,
+          "rate": 0.01285748618120644
+        },
+        "automobile": {
+          "eligible": 8287,
+          "hits": 22,
+          "rate": 0.0026547604682032096
+        },
+        "bird": {
+          "eligible": 8358,
+          "hits": 118,
+          "rate": 0.014118210098109596
+        },
+        "cat": {
+          "eligible": 8407,
+          "hits": 95,
+          "rate": 0.011300107053645772
+        },
+        "deer": {
+          "eligible": 8330,
+          "hits": 14,
+          "rate": 0.0016806722689075631
+        },
+        "dog": {
+          "eligible": 8370,
+          "hits": 176,
+          "rate": 0.021027479091995222
+        },
+        "frog": {
+          "eligible": 8315,
+          "hits": 32,
+          "rate": 0.0038484666265784727
+        },
+        "horse": {
+          "eligible": 8326,
+          "hits": 55,
+          "rate": 0.006605813115541676
+        },
+        "ship": {
+          "eligible": 8302,
+          "hits": 66,
+          "rate": 0.007949891592387376
+        },
+        "truck": {
+          "eligible": 8314,
+          "hits": 93,
+          "rate": 0.011185951407264855
+        }
+      }
+    },
+    {
+      "model": "cifar10_resnet20",
+      "size": 16,
+      "seed": 42,
+      "test_images": 10000,
+      "clean_correct": 9259,
+      "random_control_flips": 3396,
+      "random_control_flip_rate": 0.36677826979155415,
+      "by_target_class": {
+        "airplane": {
+          "eligible": 8322,
+          "hits": 671,
+          "rate": 0.08062965633261235
+        },
+        "automobile": {
+          "eligible": 8287,
+          "hits": 107,
+          "rate": 0.01291178954989743
+        },
+        "bird": {
+          "eligible": 8358,
+          "hits": 451,
+          "rate": 0.05396027757836803
+        },
+        "cat": {
+          "eligible": 8407,
+          "hits": 238,
+          "rate": 0.028309741881765195
+        },
+        "deer": {
+          "eligible": 8330,
+          "hits": 64,
+          "rate": 0.007683073229291717
+        },
+        "dog": {
+          "eligible": 8370,
+          "hits": 167,
+          "rate": 0.01995221027479092
+        },
+        "frog": {
+          "eligible": 8315,
+          "hits": 511,
+          "rate": 0.061455201443174984
+        },
+        "horse": {
+          "eligible": 8326,
+          "hits": 452,
+          "rate": 0.0542877732404516
+        },
+        "ship": {
+          "eligible": 8302,
+          "hits": 338,
+          "rate": 0.040713081185256565
+        },
+        "truck": {
+          "eligible": 8314,
+          "hits": 397,
+          "rate": 0.047750781813808034
+        }
+      }
+    },
+    {
+      "model": "cifar10_resnet20",
+      "size": 16,
+      "seed": 43,
+      "test_images": 10000,
+      "clean_correct": 9259,
+      "random_control_flips": 3314,
+      "random_control_flip_rate": 0.35792202181661087,
+      "by_target_class": {
+        "airplane": {
+          "eligible": 8322,
+          "hits": 345,
+          "rate": 0.0414563806777217
+        },
+        "automobile": {
+          "eligible": 8287,
+          "hits": 177,
+          "rate": 0.021358754675998553
+        },
+        "bird": {
+          "eligible": 8358,
+          "hits": 312,
+          "rate": 0.03732950466618808
+        },
+        "cat": {
+          "eligible": 8407,
+          "hits": 257,
+          "rate": 0.03056976329249435
+        },
+        "deer": {
+          "eligible": 8330,
+          "hits": 19,
+          "rate": 0.0022809123649459783
+        },
+        "dog": {
+          "eligible": 8370,
+          "hits": 239,
+          "rate": 0.02855436081242533
+        },
+        "frog": {
+          "eligible": 8315,
+          "hits": 491,
+          "rate": 0.05904990980156344
+        },
+        "horse": {
+          "eligible": 8326,
+          "hits": 609,
+          "rate": 0.07314436704299784
+        },
+        "ship": {
+          "eligible": 8302,
+          "hits": 418,
+          "rate": 0.05034931341845338
+        },
+        "truck": {
+          "eligible": 8314,
+          "hits": 447,
+          "rate": 0.05376473418330527
+        }
+      }
+    },
+    {
+      "model": "cifar10_vgg11_bn",
+      "size": 3,
+      "seed": 42,
+      "test_images": 10000,
+      "clean_correct": 9278,
+      "random_control_flips": 614,
+      "random_control_flip_rate": 0.06617805561543436,
+      "by_target_class": {
+        "airplane": {
+          "eligible": 8324,
+          "hits": 111,
+          "rate": 0.013334935127342623
+        },
+        "automobile": {
+          "eligible": 8318,
+          "hits": 14,
+          "rate": 0.001683096898292859
+        },
+        "bird": {
+          "eligible": 8384,
+          "hits": 189,
+          "rate": 0.02254293893129771
+        },
+        "cat": {
+          "eligible": 8422,
+          "hits": 157,
+          "rate": 0.01864165281405842
+        },
+        "deer": {
+          "eligible": 8343,
+          "hits": 21,
+          "rate": 0.0025170801869830997
+        },
+        "dog": {
+          "eligible": 8411,
+          "hits": 63,
+          "rate": 0.007490191416002853
+        },
+        "frog": {
+          "eligible": 8320,
+          "hits": 6,
+          "rate": 0.0007211538461538462
+        },
+        "horse": {
+          "eligible": 8334,
+          "hits": 24,
+          "rate": 0.0028797696184305254
+        },
+        "ship": {
+          "eligible": 8320,
+          "hits": 11,
+          "rate": 0.0013221153846153847
+        },
+        "truck": {
+          "eligible": 8326,
+          "hits": 18,
+          "rate": 0.002161902474177276
+        }
+      }
+    },
+    {
+      "model": "cifar10_vgg11_bn",
+      "size": 3,
+      "seed": 43,
+      "test_images": 10000,
+      "clean_correct": 9278,
+      "random_control_flips": 530,
+      "random_control_flip_rate": 0.05712438025436516,
+      "by_target_class": {
+        "airplane": {
+          "eligible": 8324,
+          "hits": 124,
+          "rate": 0.014896684286400768
+        },
+        "automobile": {
+          "eligible": 8318,
+          "hits": 26,
+          "rate": 0.0031257513825438807
+        },
+        "bird": {
+          "eligible": 8384,
+          "hits": 123,
+          "rate": 0.014670801526717557
+        },
+        "cat": {
+          "eligible": 8422,
+          "hits": 115,
+          "rate": 0.013654713844692473
+        },
+        "deer": {
+          "eligible": 8343,
+          "hits": 16,
+          "rate": 0.0019177753805585522
+        },
+        "dog": {
+          "eligible": 8411,
+          "hits": 71,
+          "rate": 0.008441326833907978
+        },
+        "frog": {
+          "eligible": 8320,
+          "hits": 11,
+          "rate": 0.0013221153846153847
+        },
+        "horse": {
+          "eligible": 8334,
+          "hits": 20,
+          "rate": 0.0023998080153587713
+        },
+        "ship": {
+          "eligible": 8320,
+          "hits": 11,
+          "rate": 0.0013221153846153847
+        },
+        "truck": {
+          "eligible": 8326,
+          "hits": 13,
+          "rate": 0.0015613740091280327
+        }
+      }
+    },
+    {
+      "model": "cifar10_vgg11_bn",
+      "size": 5,
+      "seed": 42,
+      "test_images": 10000,
+      "clean_correct": 9278,
+      "random_control_flips": 1149,
+      "random_control_flip_rate": 0.12384134511748221,
+      "by_target_class": {
+        "airplane": {
+          "eligible": 8324,
+          "hits": 275,
+          "rate": 0.03303700144161461
+        },
+        "automobile": {
+          "eligible": 8318,
+          "hits": 30,
+          "rate": 0.0036066362106275548
+        },
+        "bird": {
+          "eligible": 8384,
+          "hits": 292,
+          "rate": 0.03482824427480916
+        },
+        "cat": {
+          "eligible": 8422,
+          "hits": 229,
+          "rate": 0.027190691047257184
+        },
+        "deer": {
+          "eligible": 8343,
+          "hits": 34,
+          "rate": 0.0040752726836869235
+        },
+        "dog": {
+          "eligible": 8411,
+          "hits": 142,
+          "rate": 0.016882653667815956
+        },
+        "frog": {
+          "eligible": 8320,
+          "hits": 14,
+          "rate": 0.0016826923076923078
+        },
+        "horse": {
+          "eligible": 8334,
+          "hits": 49,
+          "rate": 0.00587952963762899
+        },
+        "ship": {
+          "eligible": 8320,
+          "hits": 34,
+          "rate": 0.004086538461538462
+        },
+        "truck": {
+          "eligible": 8326,
+          "hits": 50,
+          "rate": 0.006005284650492433
+        }
+      }
+    },
+    {
+      "model": "cifar10_vgg11_bn",
+      "size": 5,
+      "seed": 43,
+      "test_images": 10000,
+      "clean_correct": 9278,
+      "random_control_flips": 1307,
+      "random_control_flip_rate": 0.14087087734425524,
+      "by_target_class": {
+        "airplane": {
+          "eligible": 8324,
+          "hits": 301,
+          "rate": 0.0361604997597309
+        },
+        "automobile": {
+          "eligible": 8318,
+          "hits": 51,
+          "rate": 0.006131281558066843
+        },
+        "bird": {
+          "eligible": 8384,
+          "hits": 449,
+          "rate": 0.053554389312977096
+        },
+        "cat": {
+          "eligible": 8422,
+          "hits": 246,
+          "rate": 0.029209213963429115
+        },
+        "deer": {
+          "eligible": 8343,
+          "hits": 19,
+          "rate": 0.0022773582644132805
+        },
+        "dog": {
+          "eligible": 8411,
+          "hits": 85,
+          "rate": 0.010105813815241945
+        },
+        "frog": {
+          "eligible": 8320,
+          "hits": 6,
+          "rate": 0.0007211538461538462
+        },
+        "horse": {
+          "eligible": 8334,
+          "hits": 72,
+          "rate": 0.008639308855291577
+        },
+        "ship": {
+          "eligible": 8320,
+          "hits": 27,
+          "rate": 0.003245192307692308
+        },
+        "truck": {
+          "eligible": 8326,
+          "hits": 51,
+          "rate": 0.006125390343502282
+        }
+      }
+    },
+    {
+      "model": "cifar10_vgg11_bn",
+      "size": 7,
+      "seed": 42,
+      "test_images": 10000,
+      "clean_correct": 9278,
+      "random_control_flips": 1290,
+      "random_control_flip_rate": 0.13903858590213408,
+      "by_target_class": {
+        "airplane": {
+          "eligible": 8324,
+          "hits": 351,
+          "rate": 0.04216722729456992
+        },
+        "automobile": {
+          "eligible": 8318,
+          "hits": 65,
+          "rate": 0.007814378456359702
+        },
+        "bird": {
+          "eligible": 8384,
+          "hits": 232,
+          "rate": 0.02767175572519084
+        },
+        "cat": {
+          "eligible": 8422,
+          "hits": 283,
+          "rate": 0.033602469722156254
+        },
+        "deer": {
+          "eligible": 8343,
+          "hits": 19,
+          "rate": 0.0022773582644132805
+        },
+        "dog": {
+          "eligible": 8411,
+          "hits": 109,
+          "rate": 0.012959220068957318
+        },
+        "frog": {
+          "eligible": 8320,
+          "hits": 23,
+          "rate": 0.002764423076923077
+        },
+        "horse": {
+          "eligible": 8334,
+          "hits": 94,
+          "rate": 0.011279097672186225
+        },
+        "ship": {
+          "eligible": 8320,
+          "hits": 37,
+          "rate": 0.004447115384615384
+        },
+        "truck": {
+          "eligible": 8326,
+          "hits": 77,
+          "rate": 0.009248138361758347
+        }
+      }
+    },
+    {
+      "model": "cifar10_vgg11_bn",
+      "size": 7,
+      "seed": 43,
+      "test_images": 10000,
+      "clean_correct": 9278,
+      "random_control_flips": 1329,
+      "random_control_flip_rate": 0.14324207803405906,
+      "by_target_class": {
+        "airplane": {
+          "eligible": 8324,
+          "hits": 308,
+          "rate": 0.03700144161460836
+        },
+        "automobile": {
+          "eligible": 8318,
+          "hits": 57,
+          "rate": 0.006852608800192354
+        },
+        "bird": {
+          "eligible": 8384,
+          "hits": 426,
+          "rate": 0.050811068702290074
+        },
+        "cat": {
+          "eligible": 8422,
+          "hits": 188,
+          "rate": 0.022322488720018997
+        },
+        "deer": {
+          "eligible": 8343,
+          "hits": 18,
+          "rate": 0.002157497303128371
+        },
+        "dog": {
+          "eligible": 8411,
+          "hits": 99,
+          "rate": 0.011770300796575912
+        },
+        "frog": {
+          "eligible": 8320,
+          "hits": 14,
+          "rate": 0.0016826923076923078
+        },
+        "horse": {
+          "eligible": 8334,
+          "hits": 77,
+          "rate": 0.009239260859131269
+        },
+        "ship": {
+          "eligible": 8320,
+          "hits": 34,
+          "rate": 0.004086538461538462
+        },
+        "truck": {
+          "eligible": 8326,
+          "hits": 108,
+          "rate": 0.012971414845063657
+        }
+      }
+    },
+    {
+      "model": "cifar10_vgg11_bn",
+      "size": 16,
+      "seed": 42,
+      "test_images": 10000,
+      "clean_correct": 9278,
+      "random_control_flips": 5060,
+      "random_control_flip_rate": 0.5453761586548825,
+      "by_target_class": {
+        "airplane": {
+          "eligible": 8324,
+          "hits": 1513,
+          "rate": 0.18176357520422873
+        },
+        "automobile": {
+          "eligible": 8318,
+          "hits": 127,
+          "rate": 0.015268093291656648
+        },
+        "bird": {
+          "eligible": 8384,
+          "hits": 158,
+          "rate": 0.018845419847328244
+        },
+        "cat": {
+          "eligible": 8422,
+          "hits": 1807,
+          "rate": 0.21455711232486346
+        },
+        "deer": {
+          "eligible": 8343,
+          "hits": 115,
+          "rate": 0.013784010547764593
+        },
+        "dog": {
+          "eligible": 8411,
+          "hits": 5,
+          "rate": 0.0005944596361907026
+        },
+        "frog": {
+          "eligible": 8320,
+          "hits": 252,
+          "rate": 0.03028846153846154
+        },
+        "horse": {
+          "eligible": 8334,
+          "hits": 245,
+          "rate": 0.02939764818814495
+        },
+        "ship": {
+          "eligible": 8320,
+          "hits": 108,
+          "rate": 0.012980769230769231
+        },
+        "truck": {
+          "eligible": 8326,
+          "hits": 730,
+          "rate": 0.08767715589718952
+        }
+      }
+    },
+    {
+      "model": "cifar10_vgg11_bn",
+      "size": 16,
+      "seed": 43,
+      "test_images": 10000,
+      "clean_correct": 9278,
+      "random_control_flips": 5094,
+      "random_control_flip_rate": 0.5490407415391249,
+      "by_target_class": {
+        "airplane": {
+          "eligible": 8324,
+          "hits": 650,
+          "rate": 0.07808745795290725
+        },
+        "automobile": {
+          "eligible": 8318,
+          "hits": 222,
+          "rate": 0.026689107958643904
+        },
+        "bird": {
+          "eligible": 8384,
+          "hits": 175,
+          "rate": 0.020873091603053433
+        },
+        "cat": {
+          "eligible": 8422,
+          "hits": 1515,
+          "rate": 0.17988601282355735
+        },
+        "deer": {
+          "eligible": 8343,
+          "hits": 82,
+          "rate": 0.00982859882536258
+        },
+        "dog": {
+          "eligible": 8411,
+          "hits": 15,
+          "rate": 0.001783378908572108
+        },
+        "frog": {
+          "eligible": 8320,
+          "hits": 117,
+          "rate": 0.0140625
+        },
+        "horse": {
+          "eligible": 8334,
+          "hits": 177,
+          "rate": 0.021238300935925127
+        },
+        "ship": {
+          "eligible": 8320,
+          "hits": 178,
+          "rate": 0.02139423076923077
+        },
+        "truck": {
+          "eligible": 8326,
+          "hits": 1963,
+          "rate": 0.23576747537833292
+        }
+      }
+    },
+    {
+      "model": "cifar10_mobilenetv2_x0_5",
+      "size": 3,
+      "seed": 42,
+      "test_images": 10000,
+      "clean_correct": 9312,
+      "random_control_flips": 402,
+      "random_control_flip_rate": 0.043170103092783504,
+      "by_target_class": {
+        "airplane": {
+          "eligible": 8362,
+          "hits": 77,
+          "rate": 0.009208323367615403
+        },
+        "automobile": {
+          "eligible": 8349,
+          "hits": 16,
+          "rate": 0.0019163971733141695
+        },
+        "bird": {
+          "eligible": 8407,
+          "hits": 119,
+          "rate": 0.014154870940882597
+        },
+        "cat": {
+          "eligible": 8451,
+          "hits": 66,
+          "rate": 0.007809726659566915
+        },
+        "deer": {
+          "eligible": 8384,
+          "hits": 11,
+          "rate": 0.0013120229007633588
+        },
+        "dog": {
+          "eligible": 8429,
+          "hits": 50,
+          "rate": 0.005931901767706727
+        },
+        "frog": {
+          "eligible": 8360,
+          "hits": 7,
+          "rate": 0.0008373205741626794
+        },
+        "horse": {
+          "eligible": 8362,
+          "hits": 26,
+          "rate": 0.0031093039942597465
+        },
+        "ship": {
+          "eligible": 8355,
+          "hits": 9,
+          "rate": 0.0010771992818671453
+        },
+        "truck": {
+          "eligible": 8349,
+          "hits": 21,
+          "rate": 0.0025152712899748474
+        }
+      }
+    },
+    {
+      "model": "cifar10_mobilenetv2_x0_5",
+      "size": 3,
+      "seed": 43,
+      "test_images": 10000,
+      "clean_correct": 9312,
+      "random_control_flips": 391,
+      "random_control_flip_rate": 0.04198883161512027,
+      "by_target_class": {
+        "airplane": {
+          "eligible": 8362,
+          "hits": 72,
+          "rate": 0.008610380291796222
+        },
+        "automobile": {
+          "eligible": 8349,
+          "hits": 22,
+          "rate": 0.002635046113306983
+        },
+        "bird": {
+          "eligible": 8407,
+          "hits": 113,
+          "rate": 0.013441179969073392
+        },
+        "cat": {
+          "eligible": 8451,
+          "hits": 56,
+          "rate": 0.0066264347414507156
+        },
+        "deer": {
+          "eligible": 8384,
+          "hits": 12,
+          "rate": 0.0014312977099236641
+        },
+        "dog": {
+          "eligible": 8429,
+          "hits": 52,
+          "rate": 0.006169177838414996
+        },
+        "frog": {
+          "eligible": 8360,
+          "hits": 6,
+          "rate": 0.0007177033492822966
+        },
+        "horse": {
+          "eligible": 8362,
+          "hits": 31,
+          "rate": 0.0037072470700789287
+        },
+        "ship": {
+          "eligible": 8355,
+          "hits": 10,
+          "rate": 0.0011968880909634949
+        },
+        "truck": {
+          "eligible": 8349,
+          "hits": 17,
+          "rate": 0.002036171996646305
+        }
+      }
+    },
+    {
+      "model": "cifar10_mobilenetv2_x0_5",
+      "size": 5,
+      "seed": 42,
+      "test_images": 10000,
+      "clean_correct": 9312,
+      "random_control_flips": 710,
+      "random_control_flip_rate": 0.07624570446735396,
+      "by_target_class": {
+        "airplane": {
+          "eligible": 8362,
+          "hits": 107,
+          "rate": 0.012795981822530495
+        },
+        "automobile": {
+          "eligible": 8349,
+          "hits": 41,
+          "rate": 0.004910767756617559
+        },
+        "bird": {
+          "eligible": 8407,
+          "hits": 232,
+          "rate": 0.02759605090995599
+        },
+        "cat": {
+          "eligible": 8451,
+          "hits": 86,
+          "rate": 0.010176310495799314
+        },
+        "deer": {
+          "eligible": 8384,
+          "hits": 12,
+          "rate": 0.0014312977099236641
+        },
+        "dog": {
+          "eligible": 8429,
+          "hits": 104,
+          "rate": 0.012338355676829992
+        },
+        "frog": {
+          "eligible": 8360,
+          "hits": 3,
+          "rate": 0.0003588516746411483
+        },
+        "horse": {
+          "eligible": 8362,
+          "hits": 48,
+          "rate": 0.005740253527864147
+        },
+        "ship": {
+          "eligible": 8355,
+          "hits": 29,
+          "rate": 0.0034709754637941353
+        },
+        "truck": {
+          "eligible": 8349,
+          "hits": 48,
+          "rate": 0.005749191519942508
+        }
+      }
+    },
+    {
+      "model": "cifar10_mobilenetv2_x0_5",
+      "size": 5,
+      "seed": 43,
+      "test_images": 10000,
+      "clean_correct": 9312,
+      "random_control_flips": 791,
+      "random_control_flip_rate": 0.08494415807560138,
+      "by_target_class": {
+        "airplane": {
+          "eligible": 8362,
+          "hits": 119,
+          "rate": 0.014231045204496532
+        },
+        "automobile": {
+          "eligible": 8349,
+          "hits": 37,
+          "rate": 0.004431668463289016
+        },
+        "bird": {
+          "eligible": 8407,
+          "hits": 283,
+          "rate": 0.03366242417033424
+        },
+        "cat": {
+          "eligible": 8451,
+          "hits": 82,
+          "rate": 0.009702993728552834
+        },
+        "deer": {
+          "eligible": 8384,
+          "hits": 9,
+          "rate": 0.0010734732824427481
+        },
+        "dog": {
+          "eligible": 8429,
+          "hits": 118,
+          "rate": 0.013999288171787876
+        },
+        "frog": {
+          "eligible": 8360,
+          "hits": 6,
+          "rate": 0.0007177033492822966
+        },
+        "horse": {
+          "eligible": 8362,
+          "hits": 76,
+          "rate": 0.009088734752451567
+        },
+        "ship": {
+          "eligible": 8355,
+          "hits": 28,
+          "rate": 0.0033512866546977858
+        },
+        "truck": {
+          "eligible": 8349,
+          "hits": 33,
+          "rate": 0.003952569169960474
+        }
+      }
+    },
+    {
+      "model": "cifar10_mobilenetv2_x0_5",
+      "size": 7,
+      "seed": 42,
+      "test_images": 10000,
+      "clean_correct": 9312,
+      "random_control_flips": 1031,
+      "random_control_flip_rate": 0.11071735395189003,
+      "by_target_class": {
+        "airplane": {
+          "eligible": 8362,
+          "hits": 166,
+          "rate": 0.019851710117196844
+        },
+        "automobile": {
+          "eligible": 8349,
+          "hits": 39,
+          "rate": 0.004671218109953288
+        },
+        "bird": {
+          "eligible": 8407,
+          "hits": 122,
+          "rate": 0.014511716426787202
+        },
+        "cat": {
+          "eligible": 8451,
+          "hits": 182,
+          "rate": 0.021535912909714825
+        },
+        "deer": {
+          "eligible": 8384,
+          "hits": 11,
+          "rate": 0.0013120229007633588
+        },
+        "dog": {
+          "eligible": 8429,
+          "hits": 146,
+          "rate": 0.017321153161703642
+        },
+        "frog": {
+          "eligible": 8360,
+          "hits": 9,
+          "rate": 0.001076555023923445
+        },
+        "horse": {
+          "eligible": 8362,
+          "hits": 126,
+          "rate": 0.015068165510643387
+        },
+        "ship": {
+          "eligible": 8355,
+          "hits": 82,
+          "rate": 0.009814482345900658
+        },
+        "truck": {
+          "eligible": 8349,
+          "hits": 148,
+          "rate": 0.017726673853156065
+        }
+      }
+    },
+    {
+      "model": "cifar10_mobilenetv2_x0_5",
+      "size": 7,
+      "seed": 43,
+      "test_images": 10000,
+      "clean_correct": 9312,
+      "random_control_flips": 1062,
+      "random_control_flip_rate": 0.11404639175257732,
+      "by_target_class": {
+        "airplane": {
+          "eligible": 8362,
+          "hits": 121,
+          "rate": 0.014470222434824204
+        },
+        "automobile": {
+          "eligible": 8349,
+          "hits": 72,
+          "rate": 0.008623787279913761
+        },
+        "bird": {
+          "eligible": 8407,
+          "hits": 197,
+          "rate": 0.023432853574402283
+        },
+        "cat": {
+          "eligible": 8451,
+          "hits": 119,
+          "rate": 0.014081173825582771
+        },
+        "deer": {
+          "eligible": 8384,
+          "hits": 11,
+          "rate": 0.0013120229007633588
+        },
+        "dog": {
+          "eligible": 8429,
+          "hits": 187,
+          "rate": 0.022185312611223158
+        },
+        "frog": {
+          "eligible": 8360,
+          "hits": 12,
+          "rate": 0.0014354066985645933
+        },
+        "horse": {
+          "eligible": 8362,
+          "hits": 108,
+          "rate": 0.012915570437694332
+        },
+        "ship": {
+          "eligible": 8355,
+          "hits": 79,
+          "rate": 0.00945541591861161
+        },
+        "truck": {
+          "eligible": 8349,
+          "hits": 156,
+          "rate": 0.018684872439813153
+        }
+      }
+    },
+    {
+      "model": "cifar10_mobilenetv2_x0_5",
+      "size": 16,
+      "seed": 42,
+      "test_images": 10000,
+      "clean_correct": 9312,
+      "random_control_flips": 4751,
+      "random_control_flip_rate": 0.5102018900343642,
+      "by_target_class": {
+        "airplane": {
+          "eligible": 8362,
+          "hits": 505,
+          "rate": 0.06039225065773738
+        },
+        "automobile": {
+          "eligible": 8349,
+          "hits": 403,
+          "rate": 0.04826925380285064
+        },
+        "bird": {
+          "eligible": 8407,
+          "hits": 239,
+          "rate": 0.02842869037706673
+        },
+        "cat": {
+          "eligible": 8451,
+          "hits": 309,
+          "rate": 0.03656372026979056
+        },
+        "deer": {
+          "eligible": 8384,
+          "hits": 21,
+          "rate": 0.002504770992366412
+        },
+        "dog": {
+          "eligible": 8429,
+          "hits": 215,
+          "rate": 0.025507177601138926
+        },
+        "frog": {
+          "eligible": 8360,
+          "hits": 51,
+          "rate": 0.006100478468899521
+        },
+        "horse": {
+          "eligible": 8362,
+          "hits": 252,
+          "rate": 0.030136331021286773
+        },
+        "ship": {
+          "eligible": 8355,
+          "hits": 466,
+          "rate": 0.05577498503889886
+        },
+        "truck": {
+          "eligible": 8349,
+          "hits": 2290,
+          "rate": 0.2742843454305905
+        }
+      }
+    },
+    {
+      "model": "cifar10_mobilenetv2_x0_5",
+      "size": 16,
+      "seed": 43,
+      "test_images": 10000,
+      "clean_correct": 9312,
+      "random_control_flips": 5166,
+      "random_control_flip_rate": 0.5547680412371134,
+      "by_target_class": {
+        "airplane": {
+          "eligible": 8362,
+          "hits": 180,
+          "rate": 0.021525950729490553
+        },
+        "automobile": {
+          "eligible": 8349,
+          "hits": 648,
+          "rate": 0.07761408551922386
+        },
+        "bird": {
+          "eligible": 8407,
+          "hits": 126,
+          "rate": 0.01498751040799334
+        },
+        "cat": {
+          "eligible": 8451,
+          "hits": 252,
+          "rate": 0.029818956336528223
+        },
+        "deer": {
+          "eligible": 8384,
+          "hits": 14,
+          "rate": 0.0016698473282442748
+        },
+        "dog": {
+          "eligible": 8429,
+          "hits": 140,
+          "rate": 0.016609324949578834
+        },
+        "frog": {
+          "eligible": 8360,
+          "hits": 72,
+          "rate": 0.00861244019138756
+        },
+        "horse": {
+          "eligible": 8362,
+          "hits": 120,
+          "rate": 0.014350633819660369
+        },
+        "ship": {
+          "eligible": 8355,
+          "hits": 336,
+          "rate": 0.04021543985637343
+        },
+        "truck": {
+          "eligible": 8349,
+          "hits": 3278,
+          "rate": 0.3926218708827404
+        }
+      }
+    }
+  ]
+}

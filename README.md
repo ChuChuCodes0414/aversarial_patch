@@ -1,4 +1,59 @@
-# CIFAR-10 clean accuracy baseline
+# ECE 661 CIFAR-10 adversarial patch project
+
+The clean baselines, untargeted size sweep, untargeted transfer evaluation, and
+7x7 ensemble experiment are complete. The class-specific random controls are
+also complete. The trained targeted sweep and targeted transfer remain open.
+
+## Completed work
+
+- **Clean accuracy.** ResNet-20 reached 92.59%, VGG-11 reached 92.78%, and
+  MobileNetV2 reached 93.12% on the 10,000-image CIFAR-10 test set.
+  See [the evaluator](evaluate.py).
+- **Untargeted size sweep.** Eight ResNet-20 runs covered 3x3, 5x5, 7x7, and
+  16x16 patches with seeds 42 and 43. Mean attack success rates (ASR) were
+  10.08%, 25.26%, 63.23%, and 89.75%, respectively. The 16x16 random control
+  also caused errors on 36.24% of clean-correct images.
+  See [the sweep results](results/untargeted_sweep.csv).
+- **Untargeted transfer.** All eight ResNet-20 patches were evaluated on
+  [VGG-11](results/transfer_vgg11_bn.json) and
+  [MobileNetV2](results/transfer_mobilenetv2_x0_5.json), with the corresponding
+  same-size random controls at the same locations.
+- **Ensemble extension.** Two 7x7 runs used ResNet-20 and VGG-11 together.
+  Compared with the ResNet-only patches, mean VGG-11 ASR rose from 33.28% to
+  61.29%. On held-out MobileNetV2, transfer increased in one seed and decreased
+  in the other. See [the per-seed comparison](results/ensemble_7x7_comparison.csv).
+- **Class-specific random controls.** The
+  [control evaluator](evaluate_random_controls.py) recorded how often random
+  occlusion changed an initially correct prediction to each of the other
+  labels. The [results](results/random_control_by_class.json) contain eligible
+  image and hit counts for all three models, four sizes, two seeds, and ten
+  target labels. All 24 model/size/seed combinations reproduced the original
+  random-control error counts.
+
+Each untargeted and ensemble run directory under `results/` contains
+`metrics.json`, `patch.pt`, and PNG previews of the learned patch and its
+random control. The existing runs use fixed-size patches and random placement.
+Rotation and scaling have yet to be evaluated.
+
+## Remaining work
+
+1. **Targeted size and class sweep.** The assignment calls for results on
+   all ten CIFAR-10 target labels at each of the four sizes. With ResNet-20
+   as the source model, this is 40 size/class combinations per seed, or 80
+   if both existing seeds are used. There are no trained targeted results
+   in this folder.
+2. **Targeted transfer.** The remaining comparisons are on VGG-11 and
+   MobileNetV2. Report each destination model's target hits and eligible image
+   count. An eligible test image was classified correctly by that model on
+   the clean input and has a true label different from the target. Compare
+   with the existing class-specific random control at matched placements.
+3. **Poster and report.** Plot untargeted and targeted success versus size,
+   show results by target class and destination model, and assemble a patch
+   gallery for visual analysis. Include the random controls, the fixed-size
+   placement protocol, the limited number of seeds, and the mixed result of
+   the ensemble pilot on held-out MobileNetV2.
+
+## CIFAR-10 clean accuracy baseline
 
 Evaluate pretrained classifiers on the 10,000-image CIFAR-10 test set.
 
