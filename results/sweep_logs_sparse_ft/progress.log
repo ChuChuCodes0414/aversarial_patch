@@ -1,0 +1,9 @@
+exit=0 finetune 0.5 17:25:45
+exit=0 eval 0.5 17:27:15
+exit=0 finetune 0.8 17:28:35
+exit=0 eval 0.8 17:30:03
+exit=0 finetune 0.9 17:31:23
+exit=0 eval 0.9 17:32:56
+exit=0 finetune 0.95 17:34:19
+exit=0 eval 0.95 17:35:49
+ALL DONE Sat Dec  5 17:35:49 EST 2026

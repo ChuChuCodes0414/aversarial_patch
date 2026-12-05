@@ -122,7 +122,14 @@ Rotation and scaling have yet to be evaluated.
   See [0%](results/defense_sparse_s0.json), [50%](results/defense_sparse_s0.5.json),
   [80%](results/defense_sparse_s0.8.json), [90%](results/defense_sparse_s0.9.json),
   [95%](results/defense_sparse_s0.95.json). The 0% run reproduces source ASR
-  exactly.
+  exactly. After 20-epoch masked finetuning, clean accuracy recovers to
+  92.40%/91.45%/89.23%/84.45% and ASR returns to near-dense levels
+  (untargeted 46.12%/46.38%/42.67%/35.62%, targeted 34.03%/32.77%/27.31%/
+  14.85%): sparsity is not a defense.
+  See [50%](results/defense_sparse_ft_s0.5.json),
+  [80%](results/defense_sparse_ft_s0.8.json),
+  [90%](results/defense_sparse_ft_s0.9.json),
+  [95%](results/defense_sparse_ft_s0.95.json).
 
 ## Remaining work
 

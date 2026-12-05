@@ -1,0 +1,23 @@
+Using cache found in /home/mathe/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+Device: cuda; sparsity=90.00% (243806/270896); epochs=20
+Epoch 1/20: train loss=0.632; test acc=82.40% (best 82.40%)
+Epoch 2/20: train loss=0.407; test acc=84.03% (best 84.03%)
+Epoch 3/20: train loss=0.358; test acc=85.48% (best 85.48%)
+Epoch 4/20: train loss=0.332; test acc=86.32% (best 86.32%)
+Epoch 5/20: train loss=0.315; test acc=85.09% (best 86.32%)
+Epoch 6/20: train loss=0.300; test acc=87.38% (best 87.38%)
+Epoch 7/20: train loss=0.287; test acc=88.00% (best 88.00%)
+Epoch 8/20: train loss=0.274; test acc=87.20% (best 88.00%)
+Epoch 9/20: train loss=0.271; test acc=87.75% (best 88.00%)
+Epoch 10/20: train loss=0.261; test acc=87.85% (best 88.00%)
+Epoch 11/20: train loss=0.250; test acc=86.98% (best 88.00%)
+Epoch 12/20: train loss=0.243; test acc=88.62% (best 88.62%)
+Epoch 13/20: train loss=0.234; test acc=88.67% (best 88.67%)
+Epoch 14/20: train loss=0.229; test acc=88.75% (best 88.75%)
+Epoch 15/20: train loss=0.223; test acc=88.62% (best 88.75%)
+Epoch 16/20: train loss=0.216; test acc=88.88% (best 88.88%)
+Epoch 17/20: train loss=0.213; test acc=89.11% (best 89.11%)
+Epoch 18/20: train loss=0.210; test acc=89.01% (best 89.11%)
+Epoch 19/20: train loss=0.207; test acc=89.22% (best 89.22%)
+Epoch 20/20: train loss=0.205; test acc=89.16% (best 89.22%)
+Best test accuracy: 89.22%; saved to results/pruned_ft_s0.9
