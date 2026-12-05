@@ -1,0 +1,140 @@
+{
+  "settings": {
+    "target": 7,
+    "arch": "resnet50",
+    "data_dir": "/home/mathe/ECE662/dinov3-mixed-precision/data/imagenette2-320",
+    "size": 49,
+    "epochs": 5,
+    "batch_size": 192,
+    "lr": 0.03,
+    "seed": 42,
+    "workers": 4,
+    "no_amp": false,
+    "output": "results/in_targeted_49x49_t7-gaspump_seed42"
+  },
+  "model": "resnet50",
+  "target_class": "gaspump",
+  "target_1k_index": 571,
+  "device": "cuda",
+  "validation_monitor_images": 1000,
+  "placement": "random integer locations, fixed size, no rotation or scaling",
+  "eligible_images": "clean-correct val images excluding the target class",
+  "history": [
+    {
+      "epoch": 1,
+      "training_target_ce": 3.553031723229129,
+      "validation": {
+        "total": 1000,
+        "clean_correct": 854,
+        "eligible": 854,
+        "patched_correct": 720,
+        "target_hits": 122,
+        "control_hits": 0,
+        "attack_flips": 143,
+        "control_flips": 20,
+        "clean_accuracy": 0.854,
+        "patched_accuracy": 0.72,
+        "targeted_asr": 0.14285714285714285,
+        "control_target_rate": 0.0,
+        "untargeted_asr": 0.16744730679156908,
+        "random_patch_asr": 0.0234192037470726
+      }
+    },
+    {
+      "epoch": 2,
+      "training_target_ce": 2.108313974023356,
+      "validation": {
+        "total": 1000,
+        "clean_correct": 854,
+        "eligible": 854,
+        "patched_correct": 610,
+        "target_hits": 232,
+        "control_hits": 0,
+        "attack_flips": 249,
+        "control_flips": 20,
+        "clean_accuracy": 0.854,
+        "patched_accuracy": 0.61,
+        "targeted_asr": 0.2716627634660422,
+        "control_target_rate": 0.0,
+        "untargeted_asr": 0.29156908665105385,
+        "random_patch_asr": 0.0234192037470726
+      }
+    },
+    {
+      "epoch": 3,
+      "training_target_ce": 1.8814393310514645,
+      "validation": {
+        "total": 1000,
+        "clean_correct": 854,
+        "eligible": 854,
+        "patched_correct": 572,
+        "target_hits": 266,
+        "control_hits": 0,
+        "attack_flips": 285,
+        "control_flips": 20,
+        "clean_accuracy": 0.854,
+        "patched_accuracy": 0.572,
+        "targeted_asr": 0.3114754098360656,
+        "control_target_rate": 0.0,
+        "untargeted_asr": 0.3337236533957845,
+        "random_patch_asr": 0.0234192037470726
+      }
+    },
+    {
+      "epoch": 4,
+      "training_target_ce": 1.7838832394652993,
+      "validation": {
+        "total": 1000,
+        "clean_correct": 854,
+        "eligible": 854,
+        "patched_correct": 533,
+        "target_hits": 308,
+        "control_hits": 0,
+        "attack_flips": 323,
+        "control_flips": 20,
+        "clean_accuracy": 0.854,
+        "patched_accuracy": 0.533,
+        "targeted_asr": 0.36065573770491804,
+        "control_target_rate": 0.0,
+        "untargeted_asr": 0.37822014051522246,
+        "random_patch_asr": 0.0234192037470726
+      }
+    },
+    {
+      "epoch": 5,
+      "training_target_ce": 1.6780414577773788,
+      "validation": {
+        "total": 1000,
+        "clean_correct": 854,
+        "eligible": 854,
+        "patched_correct": 486,
+        "target_hits": 358,
+        "control_hits": 0,
+        "attack_flips": 369,
+        "control_flips": 20,
+        "clean_accuracy": 0.854,
+        "patched_accuracy": 0.486,
+        "targeted_asr": 0.41920374707259955,
+        "control_target_rate": 0.0,
+        "untargeted_asr": 0.43208430913348944,
+        "random_patch_asr": 0.0234192037470726
+      }
+    }
+  ],
+  "test": {
+    "total": 3925,
+    "clean_correct": 3386,
+    "eligible": 2988,
+    "patched_correct": 2404,
+    "target_hits": 989,
+    "control_hits": 0,
+    "attack_flips": 1022,
+    "control_flips": 81,
+    "clean_accuracy": 0.8626751592356688,
+    "patched_accuracy": 0.612484076433121,
+    "targeted_asr": 0.3309906291834003,
+    "control_target_rate": 0.0,
+    "untargeted_asr": 0.30183106910809215,
+    "random_patch_asr": 0.023922031896042528
+  }
+}

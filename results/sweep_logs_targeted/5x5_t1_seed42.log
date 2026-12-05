@@ -1,0 +1,10 @@
+Device: cuda; training 5x5 patch toward automobile (1)
+Using cache found in /home/mathe/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+Epoch 1/5: train CE=6.859; validation targeted ASR=4.73%; control target rate=0.13%
+Epoch 2/5: train CE=6.768; validation targeted ASR=4.91%; control target rate=0.13%
+Epoch 3/5: train CE=6.757; validation targeted ASR=4.95%; control target rate=0.13%
+Epoch 4/5: train CE=6.743; validation targeted ASR=4.82%; control target rate=0.13%
+Epoch 5/5: train CE=6.760; validation targeted ASR=4.91%; control target rate=0.13%
+Test clean accuracy: 92.59%; patched accuracy: 74.54%
+Test targeted ASR: 5.02% (416/8287); control target rate: 0.24% (20/8287)
+Saved results to results/targeted_5x5_t1-automobile_seed42

@@ -1,0 +1,93 @@
+exit=0 untargeted size=21 seed=42 17:41:37
+exit=0 untargeted size=21 seed=43 17:44:17
+exit=0 untargeted size=35 seed=42 17:46:48
+exit=0 untargeted size=35 seed=43 17:49:18
+exit=0 untargeted size=49 seed=42 17:51:41
+exit=0 untargeted size=49 seed=43 17:54:03
+exit=0 untargeted size=112 seed=42 17:55:56
+exit=0 untargeted size=112 seed=43 17:57:49
+exit=0 targeted size=21 seed=42 target=0 18:00:28
+exit=0 targeted size=21 seed=42 target=1 18:03:07
+exit=0 targeted size=21 seed=42 target=2 18:05:46
+exit=0 targeted size=21 seed=42 target=3 18:08:25
+exit=0 targeted size=21 seed=42 target=4 18:11:05
+exit=0 targeted size=21 seed=42 target=5 18:13:44
+exit=0 targeted size=21 seed=42 target=6 18:16:23
+exit=0 targeted size=21 seed=42 target=7 18:19:03
+exit=0 targeted size=21 seed=42 target=8 18:21:42
+exit=0 targeted size=21 seed=42 target=9 18:24:21
+exit=0 targeted size=21 seed=43 target=0 18:27:00
+exit=0 targeted size=21 seed=43 target=1 18:29:39
+exit=0 targeted size=21 seed=43 target=2 18:32:19
+exit=0 targeted size=21 seed=43 target=3 18:34:58
+exit=0 targeted size=21 seed=43 target=4 18:37:37
+exit=0 targeted size=21 seed=43 target=5 18:40:17
+exit=0 targeted size=21 seed=43 target=6 18:42:56
+exit=0 targeted size=21 seed=43 target=7 18:45:36
+exit=0 targeted size=21 seed=43 target=8 18:48:15
+exit=0 targeted size=21 seed=43 target=9 18:50:55
+exit=0 targeted size=35 seed=42 target=0 18:53:26
+exit=0 targeted size=35 seed=42 target=1 18:56:01
+exit=0 targeted size=35 seed=42 target=2 18:58:33
+exit=0 targeted size=35 seed=42 target=3 19:01:03
+exit=0 targeted size=35 seed=42 target=4 19:03:39
+exit=0 targeted size=35 seed=42 target=5 19:06:17
+exit=0 targeted size=35 seed=42 target=6 19:08:52
+exit=0 targeted size=35 seed=42 target=7 19:11:22
+exit=0 targeted size=35 seed=42 target=8 19:13:46
+exit=0 targeted size=35 seed=42 target=9 19:16:11
+exit=0 targeted size=35 seed=43 target=0 19:18:36
+exit=0 targeted size=35 seed=43 target=1 19:21:15
+exit=0 targeted size=35 seed=43 target=2 19:24:01
+exit=0 targeted size=35 seed=43 target=3 19:26:35
+exit=0 targeted size=35 seed=43 target=4 19:29:06
+exit=0 targeted size=35 seed=43 target=5 19:31:42
+exit=0 targeted size=35 seed=43 target=6 19:34:12
+exit=0 targeted size=35 seed=43 target=7 19:36:41
+exit=0 targeted size=35 seed=43 target=8 19:39:06
+exit=0 targeted size=35 seed=43 target=9 19:41:36
+exit=0 targeted size=49 seed=42 target=0 19:44:00
+exit=0 targeted size=49 seed=42 target=1 19:46:23
+exit=0 targeted size=49 seed=42 target=2 19:48:46
+exit=0 targeted size=49 seed=42 target=3 19:51:09
+exit=0 targeted size=49 seed=42 target=4 19:53:31
+exit=0 targeted size=49 seed=42 target=5 19:55:50
+exit=0 targeted size=49 seed=42 target=6 19:58:09
+exit=0 targeted size=49 seed=42 target=7 20:00:28
+exit=0 targeted size=49 seed=42 target=8 20:02:47
+exit=0 targeted size=49 seed=42 target=9 20:05:06
+exit=0 targeted size=49 seed=43 target=0 20:07:26
+exit=0 targeted size=49 seed=43 target=1 20:09:45
+exit=0 targeted size=49 seed=43 target=2 20:12:03
+exit=0 targeted size=49 seed=43 target=3 20:14:22
+exit=0 targeted size=49 seed=43 target=4 20:16:41
+exit=0 targeted size=49 seed=43 target=5 20:18:59
+exit=0 targeted size=49 seed=43 target=6 20:21:18
+exit=0 targeted size=49 seed=43 target=7 20:23:37
+exit=0 targeted size=49 seed=43 target=8 20:25:56
+exit=0 targeted size=49 seed=43 target=9 20:28:15
+exit=0 targeted size=112 seed=42 target=0 20:30:04
+exit=0 targeted size=112 seed=42 target=1 20:31:54
+exit=0 targeted size=112 seed=42 target=2 20:33:38
+exit=0 targeted size=112 seed=42 target=3 20:35:27
+exit=0 targeted size=112 seed=42 target=4 20:37:16
+exit=0 targeted size=112 seed=42 target=5 20:39:04
+exit=0 targeted size=112 seed=42 target=6 20:40:52
+exit=0 targeted size=112 seed=42 target=7 20:42:39
+exit=0 targeted size=112 seed=42 target=8 20:44:26
+exit=0 targeted size=112 seed=42 target=9 20:46:14
+exit=0 targeted size=112 seed=43 target=0 20:48:03
+exit=0 targeted size=112 seed=43 target=1 20:49:52
+exit=0 targeted size=112 seed=43 target=2 20:51:40
+exit=0 targeted size=112 seed=43 target=3 20:53:28
+exit=0 targeted size=112 seed=43 target=4 20:55:16
+exit=0 targeted size=112 seed=43 target=5 20:57:04
+exit=0 targeted size=112 seed=43 target=6 20:58:52
+exit=0 targeted size=112 seed=43 target=7 21:00:39
+exit=0 targeted size=112 seed=43 target=8 21:02:26
+exit=0 targeted size=112 seed=43 target=9 21:04:13
+exit=0 transfer untargeted vgg16 21:06:47
+exit=0 transfer untargeted mobilenet 21:07:31
+exit=0 transfer targeted vgg16 21:30:47
+exit=0 transfer targeted mobilenet 21:37:23
+ALL DONE Fri Dec  4 21:37:23 EST 2026

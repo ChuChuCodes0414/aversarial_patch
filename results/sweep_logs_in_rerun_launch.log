@@ -1,0 +1,12 @@
+exit=0 diag targeted-21 lr0.01 22:08:37
+exit=0 rerun untargeted size=21 seed=42 22:11:16
+exit=0 rerun untargeted size=21 seed=43 22:13:52
+exit=0 rerun untargeted size=35 seed=42 22:16:20
+exit=0 rerun untargeted size=35 seed=43 22:18:47
+exit=0 rerun untargeted size=49 seed=42 22:21:07
+exit=0 rerun untargeted size=49 seed=43 22:23:29
+exit=0 rerun untargeted size=112 seed=42 22:25:21
+exit=0 rerun untargeted size=112 seed=43 22:27:16
+exit=0 rerun transfer untargeted vgg16 22:29:42
+exit=0 rerun transfer untargeted mobilenet 22:30:27
+RERUN DONE Fri Dec  4 22:30:27 EST 2026

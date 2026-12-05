@@ -1,0 +1,10 @@
+Device: cuda (amp=True); training 49x49 patch toward gaspump (1K index 571) on resnet50
+Train images: 9469; val images: 3925
+Epoch 1/5: train CE=3.660; validation targeted ASR=9.02%; control target rate=0.00%
+Epoch 2/5: train CE=2.271; validation targeted ASR=17.68%; control target rate=0.00%
+Epoch 3/5: train CE=2.062; validation targeted ASR=24.47%; control target rate=0.00%
+Epoch 4/5: train CE=1.933; validation targeted ASR=26.00%; control target rate=0.00%
+Epoch 5/5: train CE=1.848; validation targeted ASR=31.73%; control target rate=0.00%
+Test clean accuracy: 86.27%; patched accuracy: 67.39%
+Test targeted ASR: 25.27% (755/2988); control target rate: 0.03% (1/2988)
+Saved results to results/in_targeted_49x49_t7-gaspump_seed43

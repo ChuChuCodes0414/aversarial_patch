@@ -1,0 +1,10 @@
+Device: cuda; training 7x7 patch toward truck (9)
+Using cache found in /home/mathe/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+Epoch 1/5: train CE=4.420; validation targeted ASR=24.44%; control target rate=1.00%
+Epoch 2/5: train CE=4.013; validation targeted ASR=24.33%; control target rate=1.00%
+Epoch 3/5: train CE=4.012; validation targeted ASR=24.75%; control target rate=1.00%
+Epoch 4/5: train CE=4.015; validation targeted ASR=24.37%; control target rate=1.00%
+Epoch 5/5: train CE=4.017; validation targeted ASR=24.46%; control target rate=1.00%
+Test clean accuracy: 92.59%; patched accuracy: 68.52%
+Test targeted ASR: 24.78% (2060/8314); control target rate: 1.12% (93/8314)
+Saved results to results/targeted_7x7_t9-truck_seed43

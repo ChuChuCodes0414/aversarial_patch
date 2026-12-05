@@ -1,0 +1,140 @@
+{
+  "settings": {
+    "target": 6,
+    "arch": "resnet50",
+    "data_dir": "/home/mathe/ECE662/dinov3-mixed-precision/data/imagenette2-320",
+    "size": 35,
+    "epochs": 5,
+    "batch_size": 192,
+    "lr": 0.03,
+    "seed": 42,
+    "workers": 4,
+    "no_amp": false,
+    "output": "results/in_targeted_35x35_t6-garbage_seed42"
+  },
+  "model": "resnet50",
+  "target_class": "garbage",
+  "target_1k_index": 569,
+  "device": "cuda",
+  "validation_monitor_images": 1000,
+  "placement": "random integer locations, fixed size, no rotation or scaling",
+  "eligible_images": "clean-correct val images excluding the target class",
+  "history": [
+    {
+      "epoch": 1,
+      "training_target_ce": 6.219305188039726,
+      "validation": {
+        "total": 1000,
+        "clean_correct": 854,
+        "eligible": 854,
+        "patched_correct": 864,
+        "target_hits": 0,
+        "control_hits": 0,
+        "attack_flips": 11,
+        "control_flips": 9,
+        "clean_accuracy": 0.854,
+        "patched_accuracy": 0.864,
+        "targeted_asr": 0.0,
+        "control_target_rate": 0.0,
+        "untargeted_asr": 0.01288056206088993,
+        "random_patch_asr": 0.01053864168618267
+      }
+    },
+    {
+      "epoch": 2,
+      "training_target_ce": 3.3010521045593766,
+      "validation": {
+        "total": 1000,
+        "clean_correct": 854,
+        "eligible": 854,
+        "patched_correct": 849,
+        "target_hits": 13,
+        "control_hits": 0,
+        "attack_flips": 26,
+        "control_flips": 9,
+        "clean_accuracy": 0.854,
+        "patched_accuracy": 0.849,
+        "targeted_asr": 0.01522248243559719,
+        "control_target_rate": 0.0,
+        "untargeted_asr": 0.03044496487119438,
+        "random_patch_asr": 0.01053864168618267
+      }
+    },
+    {
+      "epoch": 3,
+      "training_target_ce": 2.6763618550112764,
+      "validation": {
+        "total": 1000,
+        "clean_correct": 854,
+        "eligible": 854,
+        "patched_correct": 837,
+        "target_hits": 28,
+        "control_hits": 0,
+        "attack_flips": 34,
+        "control_flips": 9,
+        "clean_accuracy": 0.854,
+        "patched_accuracy": 0.837,
+        "targeted_asr": 0.03278688524590164,
+        "control_target_rate": 0.0,
+        "untargeted_asr": 0.03981264637002342,
+        "random_patch_asr": 0.01053864168618267
+      }
+    },
+    {
+      "epoch": 4,
+      "training_target_ce": 2.4504733024447707,
+      "validation": {
+        "total": 1000,
+        "clean_correct": 854,
+        "eligible": 854,
+        "patched_correct": 811,
+        "target_hits": 49,
+        "control_hits": 0,
+        "attack_flips": 57,
+        "control_flips": 9,
+        "clean_accuracy": 0.854,
+        "patched_accuracy": 0.811,
+        "targeted_asr": 0.05737704918032787,
+        "control_target_rate": 0.0,
+        "untargeted_asr": 0.06674473067915691,
+        "random_patch_asr": 0.01053864168618267
+      }
+    },
+    {
+      "epoch": 5,
+      "training_target_ce": 2.2866781513269707,
+      "validation": {
+        "total": 1000,
+        "clean_correct": 854,
+        "eligible": 854,
+        "patched_correct": 775,
+        "target_hits": 84,
+        "control_hits": 0,
+        "attack_flips": 92,
+        "control_flips": 9,
+        "clean_accuracy": 0.854,
+        "patched_accuracy": 0.775,
+        "targeted_asr": 0.09836065573770492,
+        "control_target_rate": 0.0,
+        "untargeted_asr": 0.10772833723653395,
+        "random_patch_asr": 0.01053864168618267
+      }
+    }
+  ],
+  "test": {
+    "total": 3925,
+    "clean_correct": 3386,
+    "eligible": 3019,
+    "patched_correct": 3029,
+    "target_hits": 383,
+    "control_hits": 0,
+    "attack_flips": 415,
+    "control_flips": 38,
+    "clean_accuracy": 0.8626751592356688,
+    "patched_accuracy": 0.77171974522293,
+    "targeted_asr": 0.1268631997350116,
+    "control_target_rate": 0.0,
+    "untargeted_asr": 0.122563496751329,
+    "random_patch_asr": 0.011222681630242174
+  }
+}

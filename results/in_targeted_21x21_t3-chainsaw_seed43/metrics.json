@@ -1,0 +1,140 @@
+{
+  "settings": {
+    "target": 3,
+    "arch": "resnet50",
+    "data_dir": "/home/mathe/ECE662/dinov3-mixed-precision/data/imagenette2-320",
+    "size": 21,
+    "epochs": 5,
+    "batch_size": 192,
+    "lr": 0.03,
+    "seed": 43,
+    "workers": 4,
+    "no_amp": false,
+    "output": "results/in_targeted_21x21_t3-chainsaw_seed43"
+  },
+  "model": "resnet50",
+  "target_class": "chainsaw",
+  "target_1k_index": 491,
+  "device": "cuda",
+  "validation_monitor_images": 1000,
+  "placement": "random integer locations, fixed size, no rotation or scaling",
+  "eligible_images": "clean-correct val images excluding the target class",
+  "history": [
+    {
+      "epoch": 1,
+      "training_target_ce": 6.574656655310275,
+      "validation": {
+        "total": 1000,
+        "clean_correct": 854,
+        "eligible": 854,
+        "patched_correct": 855,
+        "target_hits": 1,
+        "control_hits": 0,
+        "attack_flips": 14,
+        "control_flips": 5,
+        "clean_accuracy": 0.854,
+        "patched_accuracy": 0.855,
+        "targeted_asr": 0.00117096018735363,
+        "control_target_rate": 0.0,
+        "untargeted_asr": 0.01639344262295082,
+        "random_patch_asr": 0.00585480093676815
+      }
+    },
+    {
+      "epoch": 2,
+      "training_target_ce": 5.194363160424933,
+      "validation": {
+        "total": 1000,
+        "clean_correct": 854,
+        "eligible": 854,
+        "patched_correct": 862,
+        "target_hits": 3,
+        "control_hits": 0,
+        "attack_flips": 14,
+        "control_flips": 5,
+        "clean_accuracy": 0.854,
+        "patched_accuracy": 0.862,
+        "targeted_asr": 0.00351288056206089,
+        "control_target_rate": 0.0,
+        "untargeted_asr": 0.01639344262295082,
+        "random_patch_asr": 0.00585480093676815
+      }
+    },
+    {
+      "epoch": 3,
+      "training_target_ce": 4.814986978265599,
+      "validation": {
+        "total": 1000,
+        "clean_correct": 854,
+        "eligible": 854,
+        "patched_correct": 857,
+        "target_hits": 3,
+        "control_hits": 0,
+        "attack_flips": 15,
+        "control_flips": 5,
+        "clean_accuracy": 0.854,
+        "patched_accuracy": 0.857,
+        "targeted_asr": 0.00351288056206089,
+        "control_target_rate": 0.0,
+        "untargeted_asr": 0.01756440281030445,
+        "random_patch_asr": 0.00585480093676815
+      }
+    },
+    {
+      "epoch": 4,
+      "training_target_ce": 4.651346718047587,
+      "validation": {
+        "total": 1000,
+        "clean_correct": 854,
+        "eligible": 854,
+        "patched_correct": 857,
+        "target_hits": 3,
+        "control_hits": 0,
+        "attack_flips": 15,
+        "control_flips": 5,
+        "clean_accuracy": 0.854,
+        "patched_accuracy": 0.857,
+        "targeted_asr": 0.00351288056206089,
+        "control_target_rate": 0.0,
+        "untargeted_asr": 0.01756440281030445,
+        "random_patch_asr": 0.00585480093676815
+      }
+    },
+    {
+      "epoch": 5,
+      "training_target_ce": 4.544580314262375,
+      "validation": {
+        "total": 1000,
+        "clean_correct": 854,
+        "eligible": 854,
+        "patched_correct": 857,
+        "target_hits": 4,
+        "control_hits": 0,
+        "attack_flips": 16,
+        "control_flips": 5,
+        "clean_accuracy": 0.854,
+        "patched_accuracy": 0.857,
+        "targeted_asr": 0.00468384074941452,
+        "control_target_rate": 0.0,
+        "untargeted_asr": 0.01873536299765808,
+        "random_patch_asr": 0.00585480093676815
+      }
+    }
+  ],
+  "test": {
+    "total": 3925,
+    "clean_correct": 3386,
+    "eligible": 3025,
+    "patched_correct": 3369,
+    "target_hits": 45,
+    "control_hits": 0,
+    "attack_flips": 94,
+    "control_flips": 26,
+    "clean_accuracy": 0.8626751592356688,
+    "patched_accuracy": 0.858343949044586,
+    "targeted_asr": 0.01487603305785124,
+    "control_target_rate": 0.0,
+    "untargeted_asr": 0.027761370348493797,
+    "random_patch_asr": 0.00767867690490254
+  }
+}

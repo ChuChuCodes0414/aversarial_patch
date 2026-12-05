@@ -1,0 +1,10 @@
+Device: cuda (amp=True); training 35x35 patch toward chainsaw (1K index 491) on resnet50
+Train images: 9469; val images: 3925
+Epoch 1/5: train CE=5.202; validation targeted ASR=1.76%; control target rate=0.00%
+Epoch 2/5: train CE=3.122; validation targeted ASR=3.86%; control target rate=0.00%
+Epoch 3/5: train CE=2.719; validation targeted ASR=10.30%; control target rate=0.00%
+Epoch 4/5: train CE=2.472; validation targeted ASR=15.69%; control target rate=0.00%
+Epoch 5/5: train CE=2.330; validation targeted ASR=16.98%; control target rate=0.00%
+Test clean accuracy: 86.27%; patched accuracy: 76.20%
+Test targeted ASR: 13.62% (412/3025); control target rate: 0.00% (0/3025)
+Saved results to results/in_targeted_35x35_t3-chainsaw_seed43

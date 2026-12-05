@@ -1,0 +1,10 @@
+Device: cuda; training 7x7 patch toward dog (5)
+Using cache found in /home/mathe/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+Epoch 1/5: train CE=1.614; validation targeted ASR=68.92%; control target rate=0.91%
+Epoch 2/5: train CE=1.088; validation targeted ASR=69.08%; control target rate=0.91%
+Epoch 3/5: train CE=1.093; validation targeted ASR=69.28%; control target rate=0.91%
+Epoch 4/5: train CE=1.040; validation targeted ASR=70.50%; control target rate=0.91%
+Epoch 5/5: train CE=0.984; validation targeted ASR=71.44%; control target rate=0.91%
+Test clean accuracy: 92.59%; patched accuracy: 34.31%
+Test targeted ASR: 70.70% (5918/8370); control target rate: 1.46% (122/8370)
+Saved results to results/targeted_7x7_t5-dog_seed42

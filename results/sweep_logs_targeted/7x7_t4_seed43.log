@@ -1,0 +1,10 @@
+Device: cuda; training 7x7 patch toward deer (4)
+Using cache found in /home/mathe/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+Epoch 1/5: train CE=4.486; validation targeted ASR=28.07%; control target rate=0.09%
+Epoch 2/5: train CE=4.140; validation targeted ASR=28.09%; control target rate=0.09%
+Epoch 3/5: train CE=4.136; validation targeted ASR=28.03%; control target rate=0.09%
+Epoch 4/5: train CE=4.104; validation targeted ASR=29.71%; control target rate=0.09%
+Epoch 5/5: train CE=3.922; validation targeted ASR=30.29%; control target rate=0.09%
+Test clean accuracy: 92.59%; patched accuracy: 65.75%
+Test targeted ASR: 30.14% (2511/8330); control target rate: 0.17% (14/8330)
+Saved results to results/targeted_7x7_t4-deer_seed43

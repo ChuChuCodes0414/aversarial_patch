@@ -1,0 +1,10 @@
+Device: cuda (amp=True); training 35x35 patch toward cassette (1K index 482) on resnet50
+Train images: 9469; val images: 3925
+Epoch 1/5: train CE=5.253; validation targeted ASR=0.14%; control target rate=0.00%
+Epoch 2/5: train CE=3.647; validation targeted ASR=0.14%; control target rate=0.00%
+Epoch 3/5: train CE=3.279; validation targeted ASR=0.82%; control target rate=0.00%
+Epoch 4/5: train CE=3.172; validation targeted ASR=1.10%; control target rate=0.00%
+Epoch 5/5: train CE=3.116; validation targeted ASR=0.82%; control target rate=0.00%
+Test clean accuracy: 86.27%; patched accuracy: 86.06%
+Test targeted ASR: 1.41% (45/3195); control target rate: 0.00% (0/3195)
+Saved results to results/in_targeted_35x35_t2-cassette_seed43

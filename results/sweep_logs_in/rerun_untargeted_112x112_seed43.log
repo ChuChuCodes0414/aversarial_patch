@@ -1,0 +1,10 @@
+Device: cuda (amp=True); training 112x112 patch on resnet50
+Train images: 9469; val images: 3925
+Epoch 1/5: train CE=2.487; validation ASR=88.99%; random control=12.41%
+Epoch 2/5: train CE=5.077; validation ASR=100.00%; random control=12.41%
+Epoch 3/5: train CE=7.015; validation ASR=100.00%; random control=12.41%
+Epoch 4/5: train CE=10.444; validation ASR=100.00%; random control=12.41%
+Epoch 5/5: train CE=14.570; validation ASR=100.00%; random control=12.41%
+Test clean accuracy: 86.27%; patched accuracy: 0.00%
+Test ASR: 100.00% (3386/3386); random patch ASR: 13.26% (449/3386)
+Saved results to results/in_untargeted_112x112_seed43

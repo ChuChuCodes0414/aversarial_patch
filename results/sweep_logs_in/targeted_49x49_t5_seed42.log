@@ -1,0 +1,10 @@
+Device: cuda (amp=True); training 49x49 patch toward horn (1K index 566) on resnet50
+Train images: 9469; val images: 3925
+Epoch 1/5: train CE=2.938; validation targeted ASR=23.89%; control target rate=0.00%
+Epoch 2/5: train CE=1.704; validation targeted ASR=38.99%; control target rate=0.00%
+Epoch 3/5: train CE=1.498; validation targeted ASR=47.31%; control target rate=0.00%
+Epoch 4/5: train CE=1.382; validation targeted ASR=52.58%; control target rate=0.00%
+Epoch 5/5: train CE=1.315; validation targeted ASR=56.67%; control target rate=0.00%
+Test clean accuracy: 86.27%; patched accuracy: 53.45%
+Test targeted ASR: 43.89% (1326/3021); control target rate: 0.00% (0/3021)
+Saved results to results/in_targeted_49x49_t5-horn_seed42

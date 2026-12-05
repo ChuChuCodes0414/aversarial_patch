@@ -1,0 +1,106 @@
+{
+  "settings": {
+    "arch": "resnet50",
+    "data_dir": "/home/mathe/ECE662/dinov3-mixed-precision/data/imagenette2-320",
+    "size": 35,
+    "epochs": 5,
+    "batch_size": 192,
+    "lr": 0.01,
+    "seed": 43,
+    "workers": 4,
+    "no_amp": false,
+    "output": "results/in_untargeted_35x35_seed43"
+  },
+  "model": "resnet50",
+  "device": "cuda",
+  "placement": "random integer locations, fixed size, no rotation or scaling",
+  "validation_monitor_images": 1000,
+  "history": [
+    {
+      "epoch": 1,
+      "training_cross_entropy": 1.1709014449883495,
+      "validation": {
+        "total": 1000,
+        "clean_correct": 854,
+        "patched_correct": 840,
+        "attack_successes": 24,
+        "control_successes": 18,
+        "clean_accuracy": 0.854,
+        "patched_accuracy": 0.84,
+        "untargeted_asr": 0.02810304449648712,
+        "random_patch_asr": 0.02107728337236534
+      }
+    },
+    {
+      "epoch": 2,
+      "training_cross_entropy": 2.238876243593927,
+      "validation": {
+        "total": 1000,
+        "clean_correct": 854,
+        "patched_correct": 492,
+        "attack_successes": 367,
+        "control_successes": 18,
+        "clean_accuracy": 0.854,
+        "patched_accuracy": 0.492,
+        "untargeted_asr": 0.4297423887587822,
+        "random_patch_asr": 0.02107728337236534
+      }
+    },
+    {
+      "epoch": 3,
+      "training_cross_entropy": 3.023442615965677,
+      "validation": {
+        "total": 1000,
+        "clean_correct": 854,
+        "patched_correct": 361,
+        "attack_successes": 495,
+        "control_successes": 18,
+        "clean_accuracy": 0.854,
+        "patched_accuracy": 0.361,
+        "untargeted_asr": 0.5796252927400468,
+        "random_patch_asr": 0.02107728337236534
+      }
+    },
+    {
+      "epoch": 4,
+      "training_cross_entropy": 3.228997906556866,
+      "validation": {
+        "total": 1000,
+        "clean_correct": 854,
+        "patched_correct": 312,
+        "attack_successes": 543,
+        "control_successes": 18,
+        "clean_accuracy": 0.854,
+        "patched_accuracy": 0.312,
+        "untargeted_asr": 0.6358313817330211,
+        "random_patch_asr": 0.02107728337236534
+      }
+    },
+    {
+      "epoch": 5,
+      "training_cross_entropy": 3.3247888728524604,
+      "validation": {
+        "total": 1000,
+        "clean_correct": 854,
+        "patched_correct": 271,
+        "attack_successes": 584,
+        "control_successes": 18,
+        "clean_accuracy": 0.854,
+        "patched_accuracy": 0.271,
+        "untargeted_asr": 0.6838407494145199,
+        "random_patch_asr": 0.02107728337236534
+      }
+    }
+  ],
+  "test": {
+    "total": 3925,
+    "clean_correct": 3386,
+    "patched_correct": 779,
+    "attack_successes": 2609,
+    "control_successes": 51,
+    "clean_accuracy": 0.8626751592356688,
+    "patched_accuracy": 0.19847133757961782,
+    "untargeted_asr": 0.7705256940342587,
+    "random_patch_asr": 0.015062020082693443
+  }
+}

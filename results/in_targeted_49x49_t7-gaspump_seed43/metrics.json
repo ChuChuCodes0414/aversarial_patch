@@ -1,0 +1,140 @@
+{
+  "settings": {
+    "target": 7,
+    "arch": "resnet50",
+    "data_dir": "/home/mathe/ECE662/dinov3-mixed-precision/data/imagenette2-320",
+    "size": 49,
+    "epochs": 5,
+    "batch_size": 192,
+    "lr": 0.03,
+    "seed": 43,
+    "workers": 4,
+    "no_amp": false,
+    "output": "results/in_targeted_49x49_t7-gaspump_seed43"
+  },
+  "model": "resnet50",
+  "target_class": "gaspump",
+  "target_1k_index": 571,
+  "device": "cuda",
+  "validation_monitor_images": 1000,
+  "placement": "random integer locations, fixed size, no rotation or scaling",
+  "eligible_images": "clean-correct val images excluding the target class",
+  "history": [
+    {
+      "epoch": 1,
+      "training_target_ce": 3.660258269785878,
+      "validation": {
+        "total": 1000,
+        "clean_correct": 854,
+        "eligible": 854,
+        "patched_correct": 780,
+        "target_hits": 77,
+        "control_hits": 0,
+        "attack_flips": 88,
+        "control_flips": 21,
+        "clean_accuracy": 0.854,
+        "patched_accuracy": 0.78,
+        "targeted_asr": 0.09016393442622951,
+        "control_target_rate": 0.0,
+        "untargeted_asr": 0.10304449648711944,
+        "random_patch_asr": 0.02459016393442623
+      }
+    },
+    {
+      "epoch": 2,
+      "training_target_ce": 2.2707051086204206,
+      "validation": {
+        "total": 1000,
+        "clean_correct": 854,
+        "eligible": 854,
+        "patched_correct": 706,
+        "target_hits": 151,
+        "control_hits": 0,
+        "attack_flips": 158,
+        "control_flips": 21,
+        "clean_accuracy": 0.854,
+        "patched_accuracy": 0.706,
+        "targeted_asr": 0.17681498829039813,
+        "control_target_rate": 0.0,
+        "untargeted_asr": 0.18501170960187355,
+        "random_patch_asr": 0.02459016393442623
+      }
+    },
+    {
+      "epoch": 3,
+      "training_target_ce": 2.0619657645319696,
+      "validation": {
+        "total": 1000,
+        "clean_correct": 854,
+        "eligible": 854,
+        "patched_correct": 644,
+        "target_hits": 209,
+        "control_hits": 0,
+        "attack_flips": 218,
+        "control_flips": 21,
+        "clean_accuracy": 0.854,
+        "patched_accuracy": 0.644,
+        "targeted_asr": 0.24473067915690866,
+        "control_target_rate": 0.0,
+        "untargeted_asr": 0.25526932084309134,
+        "random_patch_asr": 0.02459016393442623
+      }
+    },
+    {
+      "epoch": 4,
+      "training_target_ce": 1.9329151206842912,
+      "validation": {
+        "total": 1000,
+        "clean_correct": 854,
+        "eligible": 854,
+        "patched_correct": 632,
+        "target_hits": 222,
+        "control_hits": 0,
+        "attack_flips": 230,
+        "control_flips": 21,
+        "clean_accuracy": 0.854,
+        "patched_accuracy": 0.632,
+        "targeted_asr": 0.25995316159250587,
+        "control_target_rate": 0.0,
+        "untargeted_asr": 0.2693208430913349,
+        "random_patch_asr": 0.02459016393442623
+      }
+    },
+    {
+      "epoch": 5,
+      "training_target_ce": 1.8478458188556797,
+      "validation": {
+        "total": 1000,
+        "clean_correct": 854,
+        "eligible": 854,
+        "patched_correct": 582,
+        "target_hits": 271,
+        "control_hits": 0,
+        "attack_flips": 278,
+        "control_flips": 21,
+        "clean_accuracy": 0.854,
+        "patched_accuracy": 0.582,
+        "targeted_asr": 0.31733021077283374,
+        "control_target_rate": 0.0,
+        "untargeted_asr": 0.3255269320843091,
+        "random_patch_asr": 0.02459016393442623
+      }
+    }
+  ],
+  "test": {
+    "total": 3925,
+    "clean_correct": 3386,
+    "eligible": 2988,
+    "patched_correct": 2645,
+    "target_hits": 755,
+    "control_hits": 1,
+    "attack_flips": 790,
+    "control_flips": 85,
+    "clean_accuracy": 0.8626751592356688,
+    "patched_accuracy": 0.6738853503184713,
+    "targeted_asr": 0.25267737617135205,
+    "control_target_rate": 0.00033467202141900936,
+    "untargeted_asr": 0.23331364441819255,
+    "random_patch_asr": 0.02510336680448907
+  }
+}

@@ -1,0 +1,10 @@
+Device: cuda (amp=True); training 21x21 patch on resnet50
+Train images: 9469; val images: 3925
+Epoch 1/5: train CE=1.159; validation ASR=1.17%; random control=0.59%
+Epoch 2/5: train CE=1.174; validation ASR=1.05%; random control=0.59%
+Epoch 3/5: train CE=1.182; validation ASR=1.05%; random control=0.59%
+Epoch 4/5: train CE=1.199; validation ASR=1.99%; random control=0.59%
+Epoch 5/5: train CE=1.275; validation ASR=1.76%; random control=0.59%
+Test clean accuracy: 86.27%; patched accuracy: 82.75%
+Test ASR: 5.05% (171/3386); random patch ASR: 0.77% (26/3386)
+Saved results to results/in_untargeted_21x21_seed43

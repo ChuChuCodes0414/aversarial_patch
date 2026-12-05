@@ -1,0 +1,10 @@
+Device: cuda (amp=True); training 21x21 patch toward tench (1K index 0) on resnet50
+Train images: 9469; val images: 3925
+Epoch 1/5: train CE=6.929; validation targeted ASR=0.00%; control target rate=0.00%
+Epoch 2/5: train CE=6.815; validation targeted ASR=0.00%; control target rate=0.00%
+Epoch 3/5: train CE=6.783; validation targeted ASR=0.00%; control target rate=0.00%
+Epoch 4/5: train CE=6.767; validation targeted ASR=0.00%; control target rate=0.00%
+Epoch 5/5: train CE=6.758; validation targeted ASR=0.00%; control target rate=0.00%
+Test clean accuracy: 86.27%; patched accuracy: 82.70%
+Test targeted ASR: 0.00% (0/3013); control target rate: 0.00% (0/3013)
+Saved results to results/in_targeted_21x21_t0-tench_seed43

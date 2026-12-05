@@ -1,0 +1,10 @@
+Device: cuda (amp=True); training 112x112 patch toward parachute (1K index 701) on resnet50
+Train images: 9469; val images: 3925
+Epoch 1/5: train CE=1.215; validation targeted ASR=97.31%; control target rate=0.00%
+Epoch 2/5: train CE=0.218; validation targeted ASR=99.41%; control target rate=0.00%
+Epoch 3/5: train CE=0.088; validation targeted ASR=100.00%; control target rate=0.00%
+Epoch 4/5: train CE=0.057; validation targeted ASR=100.00%; control target rate=0.00%
+Epoch 5/5: train CE=0.040; validation targeted ASR=100.00%; control target rate=0.00%
+Test clean accuracy: 86.27%; patched accuracy: 10.04%
+Test targeted ASR: 99.87% (3011/3015); control target rate: 0.00% (0/3015)
+Saved results to results/in_targeted_112x112_t9-parachute_seed42

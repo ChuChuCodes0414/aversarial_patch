@@ -1,8 +1,9 @@
 # ECE 661 CIFAR-10 adversarial patch project
 
-The clean baselines, untargeted size sweep, untargeted transfer evaluation, and
-7x7 ensemble experiment are complete. The class-specific random controls are
-also complete. The trained targeted sweep and targeted transfer remain open.
+The clean baselines, untargeted size sweep, untargeted transfer evaluation,
+7x7 ensemble experiment, class-specific random controls, targeted size/class
+sweep, targeted transfer evaluation, and the ImageNet (Imagenette) untargeted
+and targeted sweeps with transfer evaluation are complete.
 
 ## Completed work
 
@@ -35,19 +36,45 @@ Each untargeted and ensemble run directory under `results/` contains
 random control. The existing runs use fixed-size patches and random placement.
 Rotation and scaling have yet to be evaluated.
 
+- **Targeted size and class sweep.** All 80 ResNet-20 runs are complete
+  (four sizes, ten target labels, seeds 42 and 43). Mean targeted ASR was
+  1.72%, 8.91%, 28.38%, and 99.97% at 3x3, 5x5, 7x7, and 16x16.
+  At 7x7, per-target means ranged from 4.1% (horse) to 70.7% (dog).
+  See [the sweep results](results/targeted_sweep.csv).
+- **Targeted transfer.** All 80 patches were evaluated on VGG-11 and
+  MobileNetV2 at matched placements. Mean targeted ASR at 7x7 was 12.78%
+  on VGG-11 and 4.11% on MobileNetV2 (source: 28.38%); at 16x16 it was
+  37.71% and 27.67% (source: 99.97%). Transfer does not follow source
+  strength per target: dog had the highest source ASR but transferred
+  poorly, while airplane transferred best to VGG-11. The per-run control
+  rates reproduce the class-specific random controls exactly.
+  See [VGG-11](results/transfer_targeted_vgg11_bn.json) and
+  [MobileNetV2](results/transfer_targeted_mobilenetv2_x0_5.json).
+
+- **ImageNet untargeted sweep.** Eight ResNet-50 runs on Imagenette data
+  covered 21x21, 35x35, 49x49, and 112x112 patches (proportional to the
+  CIFAR sizes) with seeds 42 and 43 at learning rate 0.01. Mean ASR was
+  3.51%, 62.77%, 39.04%, and 100.00%. LR 0.03 stalled 49x49 near 7% in
+  both seeds, so the sweep was re-run at 0.01.
+  See [the sweep results](results/in_untargeted_sweep.csv).
+- **ImageNet targeted sweep.** All 80 ResNet-50 runs are complete (four
+  sizes, ten Imagenette target classes, seeds 42 and 43). Mean targeted
+  ASR was 1.90%, 16.09%, 47.93%, and 99.96%. A 21x21 learning-rate
+  diagnostic confirmed 0.03 needs no change.
+  See [the sweep results](results/in_targeted_sweep.csv).
+- **ImageNet transfer.** All patches were evaluated on VGG-16 and
+  MobileNetV2. Untargeted transfer is modest (112x112: 72.97% VGG-16,
+  27.85% MobileNetV2; 49x49 is at control level on both). Targeted
+  transfer is ~0% on both models at every size despite up to 100%
+  source ASR, a sharp contrast with CIFAR-10.
+  See [untargeted VGG-16](results/transfer_in_vgg16.json),
+  [untargeted MobileNetV2](results/transfer_in_mobilenet_v2.json),
+  [targeted VGG-16](results/transfer_targeted_in_vgg16.json), and
+  [targeted MobileNetV2](results/transfer_targeted_in_mobilenet_v2.json).
+
 ## Remaining work
 
-1. **Targeted size and class sweep.** The assignment calls for results on
-   all ten CIFAR-10 target labels at each of the four sizes. With ResNet-20
-   as the source model, this is 40 size/class combinations per seed, or 80
-   if both existing seeds are used. There are no trained targeted results
-   in this folder.
-2. **Targeted transfer.** The remaining comparisons are on VGG-11 and
-   MobileNetV2. Report each destination model's target hits and eligible image
-   count. An eligible test image was classified correctly by that model on
-   the clean input and has a true label different from the target. Compare
-   with the existing class-specific random control at matched placements.
-3. **Poster and report.** Plot untargeted and targeted success versus size,
+1. **Poster and report.** Plot untargeted and targeted success versus size,
    show results by target class and destination model, and assemble a patch
    gallery for visual analysis. Include the random controls, the fixed-size
    placement protocol, the limited number of seeds, and the mixed result of
@@ -116,3 +143,42 @@ the two models' cross-entropies. The same patch and random control are tested
 at the same locations on each model, including the seed-matched single-model
 runs. Models are evaluated on their own clean-correct test images. Equal
 training steps involve two model passes per step for the ensemble.
+
+## Targeted patch sweep
+
+Train a universal patch toward one target class with:
+
+```bash
+python train_targeted_patch.py --target dog --size 7 --seed 42
+```
+
+`--target` accepts a 0-9 index or a class name. The protocol matches the
+untargeted runs (five epochs, batch size 128, learning rate 0.03, same
+splits and placement), except the loss minimizes cross-entropy toward the
+target. Targeted ASR is the fraction of eligible images (clean-correct,
+true label not the target) predicted as the target. Controls and placements
+are identical to the same-size/seed untargeted runs. The full sweep ran via
+`sweep_targeted.sh` (4 sizes x 10 targets x 2 seeds); transfer results came
+from `evaluate_targeted_transfer.py` on VGG-11 and MobileNetV2.
+
+## ImageNet patch sweep
+
+The ImageNet experiments reuse the CIFAR protocol on Imagenette data with
+torchvision ImageNet-pretrained models (ResNet-50 source, VGG-16 and
+MobileNetV2 destinations). Patch sizes 21, 35, 49, and 112 are
+proportional to the CIFAR sizes. Training uses mixed precision and
+monitors convergence on a fixed 1,000-image val subset; final tests cover
+all 3,925 val images. Untargeted runs use learning rate 0.01, targeted
+runs use 0.03 (see the re-run note above).
+
+```bash
+python train_patch_in.py --size 49 --seed 42
+python train_targeted_patch_in.py --target parachute --size 49 --seed 42
+```
+
+`--target` accepts a 0-9 Imagenette class number or short name; predictions
+stay in the 1,000-class output space. The full sweep ran via `sweep_in.sh`
+(8 untargeted + 80 targeted runs, then all four transfer evals); the
+untargeted LR re-run used `rerun_untargeted_in.sh`. Data defaults to the
+local Imagenette-320 copy (see `DEFAULT_DATA_DIR` in `in1k.py`); the
+synset-to-index mapping downloads automatically on first use.

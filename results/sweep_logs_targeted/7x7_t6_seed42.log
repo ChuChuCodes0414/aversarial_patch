@@ -1,0 +1,10 @@
+Device: cuda; training 7x7 patch toward frog (6)
+Using cache found in /home/mathe/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+Epoch 1/5: train CE=5.717; validation targeted ASR=13.46%; control target rate=0.31%
+Epoch 2/5: train CE=4.718; validation targeted ASR=22.05%; control target rate=0.31%
+Epoch 3/5: train CE=4.301; validation targeted ASR=24.28%; control target rate=0.31%
+Epoch 4/5: train CE=4.175; validation targeted ASR=24.44%; control target rate=0.31%
+Epoch 5/5: train CE=4.167; validation targeted ASR=24.42%; control target rate=0.31%
+Test clean accuracy: 92.59%; patched accuracy: 67.46%
+Test targeted ASR: 23.96% (1992/8315); control target rate: 0.32% (27/8315)
+Saved results to results/targeted_7x7_t6-frog_seed42

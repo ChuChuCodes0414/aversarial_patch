@@ -1,0 +1,10 @@
+Device: cuda (amp=True); training 35x35 patch toward springer (1K index 217) on resnet50
+Train images: 9469; val images: 3925
+Epoch 1/5: train CE=5.165; validation targeted ASR=2.41%; control target rate=0.00%
+Epoch 2/5: train CE=2.150; validation targeted ASR=16.06%; control target rate=0.00%
+Epoch 3/5: train CE=1.808; validation targeted ASR=21.49%; control target rate=0.00%
+Epoch 4/5: train CE=1.697; validation targeted ASR=24.70%; control target rate=0.00%
+Epoch 5/5: train CE=1.613; validation targeted ASR=27.31%; control target rate=0.00%
+Test clean accuracy: 86.27%; patched accuracy: 54.75%
+Test targeted ASR: 42.08% (1275/3030); control target rate: 0.00% (0/3030)
+Saved results to results/in_targeted_35x35_t1-springer_seed43

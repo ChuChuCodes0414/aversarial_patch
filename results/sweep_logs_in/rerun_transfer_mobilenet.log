@@ -1,0 +1,8 @@
+mobilenet_v2 21x21 seed 42: clean=75.29%, ASR=2.23% (66/2955), control=1.93% (57/2955)
+mobilenet_v2 21x21 seed 43: clean=75.29%, ASR=2.20% (65/2955), control=1.56% (46/2955)
+mobilenet_v2 35x35 seed 42: clean=75.29%, ASR=3.11% (92/2955), control=2.77% (82/2955)
+mobilenet_v2 35x35 seed 43: clean=75.29%, ASR=3.96% (117/2955), control=2.64% (78/2955)
+mobilenet_v2 49x49 seed 42: clean=75.29%, ASR=4.84% (143/2955), control=4.23% (125/2955)
+mobilenet_v2 49x49 seed 43: clean=75.29%, ASR=4.97% (147/2955), control=4.30% (127/2955)
+mobilenet_v2 112x112 seed 42: clean=75.29%, ASR=27.21% (804/2955), control=18.58% (549/2955)
+mobilenet_v2 112x112 seed 43: clean=75.29%, ASR=28.49% (842/2955), control=18.88% (558/2955)

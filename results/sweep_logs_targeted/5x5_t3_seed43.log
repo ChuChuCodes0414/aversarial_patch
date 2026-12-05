@@ -1,0 +1,10 @@
+Device: cuda; training 5x5 patch toward cat (3)
+Using cache found in /home/mathe/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+Epoch 1/5: train CE=5.459; validation targeted ASR=21.33%; control target rate=0.60%
+Epoch 2/5: train CE=5.087; validation targeted ASR=20.70%; control target rate=0.60%
+Epoch 3/5: train CE=5.111; validation targeted ASR=21.08%; control target rate=0.60%
+Epoch 4/5: train CE=5.087; validation targeted ASR=21.08%; control target rate=0.60%
+Epoch 5/5: train CE=5.111; validation targeted ASR=21.15%; control target rate=0.60%
+Test clean accuracy: 92.59%; patched accuracy: 74.22%
+Test targeted ASR: 20.98% (1764/8407); control target rate: 1.05% (88/8407)
+Saved results to results/targeted_5x5_t3-cat_seed43

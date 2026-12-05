@@ -1,0 +1,10 @@
+Device: cuda (amp=True); training 49x49 patch toward golfball (1K index 574) on resnet50
+Train images: 9469; val images: 3925
+Epoch 1/5: train CE=4.015; validation targeted ASR=2.34%; control target rate=0.00%
+Epoch 2/5: train CE=2.122; validation targeted ASR=29.86%; control target rate=0.00%
+Epoch 3/5: train CE=1.387; validation targeted ASR=46.96%; control target rate=0.00%
+Epoch 4/5: train CE=1.159; validation targeted ASR=55.50%; control target rate=0.00%
+Epoch 5/5: train CE=1.056; validation targeted ASR=58.31%; control target rate=0.00%
+Test clean accuracy: 86.27%; patched accuracy: 41.61%
+Test targeted ASR: 58.64% (1754/2991); control target rate: 0.00% (0/2991)
+Saved results to results/in_targeted_49x49_t8-golfball_seed42

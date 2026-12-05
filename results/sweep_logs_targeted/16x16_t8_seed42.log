@@ -1,0 +1,10 @@
+Device: cuda; training 16x16 patch toward ship (8)
+Using cache found in /home/mathe/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+Epoch 1/5: train CE=0.098; validation targeted ASR=99.62%; control target rate=4.61%
+Epoch 2/5: train CE=0.007; validation targeted ASR=99.78%; control target rate=4.61%
+Epoch 3/5: train CE=0.004; validation targeted ASR=99.78%; control target rate=4.61%
+Epoch 4/5: train CE=0.003; validation targeted ASR=99.84%; control target rate=4.61%
+Epoch 5/5: train CE=0.002; validation targeted ASR=99.87%; control target rate=4.61%
+Test clean accuracy: 92.59%; patched accuracy: 10.09%
+Test targeted ASR: 99.89% (8293/8302); control target rate: 4.07% (338/8302)
+Saved results to results/targeted_16x16_t8-ship_seed42

@@ -1,0 +1,10 @@
+Device: cuda; training 7x7 patch toward horse (7)
+Using cache found in /home/mathe/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+Epoch 1/5: train CE=7.156; validation targeted ASR=2.42%; control target rate=0.49%
+Epoch 2/5: train CE=6.668; validation targeted ASR=2.96%; control target rate=0.49%
+Epoch 3/5: train CE=6.657; validation targeted ASR=3.02%; control target rate=0.49%
+Epoch 4/5: train CE=6.658; validation targeted ASR=3.00%; control target rate=0.49%
+Epoch 5/5: train CE=6.626; validation targeted ASR=2.91%; control target rate=0.49%
+Test clean accuracy: 92.59%; patched accuracy: 76.19%
+Test targeted ASR: 3.04% (253/8326); control target rate: 0.66% (55/8326)
+Saved results to results/targeted_7x7_t7-horse_seed43

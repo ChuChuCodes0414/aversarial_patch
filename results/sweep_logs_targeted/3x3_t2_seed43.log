@@ -1,0 +1,10 @@
+Device: cuda; training 3x3 patch toward bird (2)
+Using cache found in /home/mathe/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+Epoch 1/5: train CE=8.868; validation targeted ASR=3.89%; control target rate=0.53%
+Epoch 2/5: train CE=8.719; validation targeted ASR=3.87%; control target rate=0.53%
+Epoch 3/5: train CE=8.717; validation targeted ASR=3.89%; control target rate=0.53%
+Epoch 4/5: train CE=8.714; validation targeted ASR=3.84%; control target rate=0.53%
+Epoch 5/5: train CE=8.700; validation targeted ASR=3.82%; control target rate=0.53%
+Test clean accuracy: 92.59%; patched accuracy: 85.45%
+Test targeted ASR: 4.58% (383/8358); control target rate: 0.97% (81/8358)
+Saved results to results/targeted_3x3_t2-bird_seed43

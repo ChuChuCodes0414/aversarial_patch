@@ -1,0 +1,10 @@
+Device: cuda (amp=True); training 49x49 patch toward church (1K index 497) on resnet50
+Train images: 9469; val images: 3925
+Epoch 1/5: train CE=3.048; validation targeted ASR=28.10%; control target rate=0.00%
+Epoch 2/5: train CE=1.567; validation targeted ASR=49.41%; control target rate=0.00%
+Epoch 3/5: train CE=1.329; validation targeted ASR=59.48%; control target rate=0.00%
+Epoch 4/5: train CE=1.218; validation targeted ASR=65.46%; control target rate=0.00%
+Epoch 5/5: train CE=1.162; validation targeted ASR=69.44%; control target rate=0.00%
+Test clean accuracy: 86.27%; patched accuracy: 47.52%
+Test targeted ASR: 53.98% (1715/3177); control target rate: 0.00% (0/3177)
+Saved results to results/in_targeted_49x49_t4-church_seed42

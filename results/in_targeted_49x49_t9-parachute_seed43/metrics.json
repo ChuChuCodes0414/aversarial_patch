@@ -1,0 +1,140 @@
+{
+  "settings": {
+    "target": 9,
+    "arch": "resnet50",
+    "data_dir": "/home/mathe/ECE662/dinov3-mixed-precision/data/imagenette2-320",
+    "size": 49,
+    "epochs": 5,
+    "batch_size": 192,
+    "lr": 0.03,
+    "seed": 43,
+    "workers": 4,
+    "no_amp": false,
+    "output": "results/in_targeted_49x49_t9-parachute_seed43"
+  },
+  "model": "resnet50",
+  "target_class": "parachute",
+  "target_1k_index": 701,
+  "device": "cuda",
+  "validation_monitor_images": 1000,
+  "placement": "random integer locations, fixed size, no rotation or scaling",
+  "eligible_images": "clean-correct val images excluding the target class",
+  "history": [
+    {
+      "epoch": 1,
+      "training_target_ce": 2.637050129466128,
+      "validation": {
+        "total": 1000,
+        "clean_correct": 854,
+        "eligible": 854,
+        "patched_correct": 674,
+        "target_hits": 176,
+        "control_hits": 0,
+        "attack_flips": 185,
+        "control_flips": 21,
+        "clean_accuracy": 0.854,
+        "patched_accuracy": 0.674,
+        "targeted_asr": 0.20608899297423888,
+        "control_target_rate": 0.0,
+        "untargeted_asr": 0.21662763466042154,
+        "random_patch_asr": 0.02459016393442623
+      }
+    },
+    {
+      "epoch": 2,
+      "training_target_ce": 1.4908512665812752,
+      "validation": {
+        "total": 1000,
+        "clean_correct": 854,
+        "eligible": 854,
+        "patched_correct": 577,
+        "target_hits": 273,
+        "control_hits": 0,
+        "attack_flips": 281,
+        "control_flips": 21,
+        "clean_accuracy": 0.854,
+        "patched_accuracy": 0.577,
+        "targeted_asr": 0.319672131147541,
+        "control_target_rate": 0.0,
+        "untargeted_asr": 0.32903981264637,
+        "random_patch_asr": 0.02459016393442623
+      }
+    },
+    {
+      "epoch": 3,
+      "training_target_ce": 1.3212787500088992,
+      "validation": {
+        "total": 1000,
+        "clean_correct": 854,
+        "eligible": 854,
+        "patched_correct": 522,
+        "target_hits": 332,
+        "control_hits": 0,
+        "attack_flips": 337,
+        "control_flips": 21,
+        "clean_accuracy": 0.854,
+        "patched_accuracy": 0.522,
+        "targeted_asr": 0.38875878220140514,
+        "control_target_rate": 0.0,
+        "untargeted_asr": 0.3946135831381733,
+        "random_patch_asr": 0.02459016393442623
+      }
+    },
+    {
+      "epoch": 4,
+      "training_target_ce": 1.1931645312245311,
+      "validation": {
+        "total": 1000,
+        "clean_correct": 854,
+        "eligible": 854,
+        "patched_correct": 469,
+        "target_hits": 385,
+        "control_hits": 0,
+        "attack_flips": 390,
+        "control_flips": 21,
+        "clean_accuracy": 0.854,
+        "patched_accuracy": 0.469,
+        "targeted_asr": 0.45081967213114754,
+        "control_target_rate": 0.0,
+        "untargeted_asr": 0.4566744730679157,
+        "random_patch_asr": 0.02459016393442623
+      }
+    },
+    {
+      "epoch": 5,
+      "training_target_ce": 1.1218872624247314,
+      "validation": {
+        "total": 1000,
+        "clean_correct": 854,
+        "eligible": 854,
+        "patched_correct": 428,
+        "target_hits": 426,
+        "control_hits": 0,
+        "attack_flips": 430,
+        "control_flips": 21,
+        "clean_accuracy": 0.854,
+        "patched_accuracy": 0.428,
+        "targeted_asr": 0.49882903981264637,
+        "control_target_rate": 0.0,
+        "untargeted_asr": 0.5035128805620609,
+        "random_patch_asr": 0.02459016393442623
+      }
+    }
+  ],
+  "test": {
+    "total": 3925,
+    "clean_correct": 3386,
+    "eligible": 3015,
+    "patched_correct": 1652,
+    "target_hits": 1749,
+    "control_hits": 0,
+    "attack_flips": 1756,
+    "control_flips": 85,
+    "clean_accuracy": 0.8626751592356688,
+    "patched_accuracy": 0.42089171974522294,
+    "targeted_asr": 0.5800995024875621,
+    "control_target_rate": 0.0,
+    "untargeted_asr": 0.5186060248080331,
+    "random_patch_asr": 0.02510336680448907
+  }
+}

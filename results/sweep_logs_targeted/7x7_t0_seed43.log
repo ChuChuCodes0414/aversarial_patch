@@ -1,0 +1,10 @@
+Device: cuda; training 7x7 patch toward airplane (0)
+Using cache found in /home/mathe/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+Epoch 1/5: train CE=5.327; validation targeted ASR=21.02%; control target rate=1.27%
+Epoch 2/5: train CE=4.505; validation targeted ASR=22.22%; control target rate=1.27%
+Epoch 3/5: train CE=4.459; validation targeted ASR=22.15%; control target rate=1.27%
+Epoch 4/5: train CE=4.460; validation targeted ASR=21.93%; control target rate=1.27%
+Epoch 5/5: train CE=4.451; validation targeted ASR=21.73%; control target rate=1.27%
+Test clean accuracy: 92.59%; patched accuracy: 64.12%
+Test targeted ASR: 22.36% (1861/8322); control target rate: 1.29% (107/8322)
+Saved results to results/targeted_7x7_t0-airplane_seed43

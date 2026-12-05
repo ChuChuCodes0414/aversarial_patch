@@ -1,0 +1,10 @@
+Device: cuda (amp=True); training 35x35 patch toward church (1K index 497) on resnet50
+Train images: 9469; val images: 3925
+Epoch 1/5: train CE=4.444; validation targeted ASR=1.87%; control target rate=0.00%
+Epoch 2/5: train CE=2.901; validation targeted ASR=2.93%; control target rate=0.00%
+Epoch 3/5: train CE=2.695; validation targeted ASR=5.15%; control target rate=0.00%
+Epoch 4/5: train CE=2.565; validation targeted ASR=6.21%; control target rate=0.00%
+Epoch 5/5: train CE=2.496; validation targeted ASR=7.03%; control target rate=0.00%
+Test clean accuracy: 86.27%; patched accuracy: 85.40%
+Test targeted ASR: 5.45% (173/3177); control target rate: 0.00% (0/3177)
+Saved results to results/in_targeted_35x35_t4-church_seed43

@@ -1,0 +1,140 @@
+{
+  "settings": {
+    "target": 1,
+    "arch": "resnet50",
+    "data_dir": "/home/mathe/ECE662/dinov3-mixed-precision/data/imagenette2-320",
+    "size": 21,
+    "epochs": 5,
+    "batch_size": 192,
+    "lr": 0.03,
+    "seed": 43,
+    "workers": 4,
+    "no_amp": false,
+    "output": "results/in_targeted_21x21_t1-springer_seed43"
+  },
+  "model": "resnet50",
+  "target_class": "springer",
+  "target_1k_index": 217,
+  "device": "cuda",
+  "validation_monitor_images": 1000,
+  "placement": "random integer locations, fixed size, no rotation or scaling",
+  "eligible_images": "clean-correct val images excluding the target class",
+  "history": [
+    {
+      "epoch": 1,
+      "training_target_ce": 7.100116874061525,
+      "validation": {
+        "total": 1000,
+        "clean_correct": 854,
+        "eligible": 498,
+        "patched_correct": 850,
+        "target_hits": 0,
+        "control_hits": 0,
+        "attack_flips": 9,
+        "control_flips": 5,
+        "clean_accuracy": 0.854,
+        "patched_accuracy": 0.85,
+        "targeted_asr": 0.0,
+        "control_target_rate": 0.0,
+        "untargeted_asr": 0.01053864168618267,
+        "random_patch_asr": 0.00585480093676815
+      }
+    },
+    {
+      "epoch": 2,
+      "training_target_ce": 7.097582520621796,
+      "validation": {
+        "total": 1000,
+        "clean_correct": 854,
+        "eligible": 498,
+        "patched_correct": 846,
+        "target_hits": 0,
+        "control_hits": 0,
+        "attack_flips": 11,
+        "control_flips": 5,
+        "clean_accuracy": 0.854,
+        "patched_accuracy": 0.846,
+        "targeted_asr": 0.0,
+        "control_target_rate": 0.0,
+        "untargeted_asr": 0.01288056206088993,
+        "random_patch_asr": 0.00585480093676815
+      }
+    },
+    {
+      "epoch": 3,
+      "training_target_ce": 7.073560489270211,
+      "validation": {
+        "total": 1000,
+        "clean_correct": 854,
+        "eligible": 498,
+        "patched_correct": 854,
+        "target_hits": 0,
+        "control_hits": 0,
+        "attack_flips": 10,
+        "control_flips": 5,
+        "clean_accuracy": 0.854,
+        "patched_accuracy": 0.854,
+        "targeted_asr": 0.0,
+        "control_target_rate": 0.0,
+        "untargeted_asr": 0.0117096018735363,
+        "random_patch_asr": 0.00585480093676815
+      }
+    },
+    {
+      "epoch": 4,
+      "training_target_ce": 6.9169044334994965,
+      "validation": {
+        "total": 1000,
+        "clean_correct": 854,
+        "eligible": 498,
+        "patched_correct": 873,
+        "target_hits": 0,
+        "control_hits": 0,
+        "attack_flips": 11,
+        "control_flips": 5,
+        "clean_accuracy": 0.854,
+        "patched_accuracy": 0.873,
+        "targeted_asr": 0.0,
+        "control_target_rate": 0.0,
+        "untargeted_asr": 0.01288056206088993,
+        "random_patch_asr": 0.00585480093676815
+      }
+    },
+    {
+      "epoch": 5,
+      "training_target_ce": 6.8270688584694605,
+      "validation": {
+        "total": 1000,
+        "clean_correct": 854,
+        "eligible": 498,
+        "patched_correct": 881,
+        "target_hits": 0,
+        "control_hits": 0,
+        "attack_flips": 11,
+        "control_flips": 5,
+        "clean_accuracy": 0.854,
+        "patched_accuracy": 0.881,
+        "targeted_asr": 0.0,
+        "control_target_rate": 0.0,
+        "untargeted_asr": 0.01288056206088993,
+        "random_patch_asr": 0.00585480093676815
+      }
+    }
+  ],
+  "test": {
+    "total": 3925,
+    "clean_correct": 3386,
+    "eligible": 3030,
+    "patched_correct": 3376,
+    "target_hits": 0,
+    "control_hits": 0,
+    "attack_flips": 77,
+    "control_flips": 26,
+    "clean_accuracy": 0.8626751592356688,
+    "patched_accuracy": 0.8601273885350319,
+    "targeted_asr": 0.0,
+    "control_target_rate": 0.0,
+    "untargeted_asr": 0.022740696987595982,
+    "random_patch_asr": 0.00767867690490254
+  }
+}

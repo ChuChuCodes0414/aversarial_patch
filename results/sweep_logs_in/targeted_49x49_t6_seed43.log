@@ -1,0 +1,10 @@
+Device: cuda (amp=True); training 49x49 patch toward garbage (1K index 569) on resnet50
+Train images: 9469; val images: 3925
+Epoch 1/5: train CE=3.761; validation targeted ASR=11.71%; control target rate=0.00%
+Epoch 2/5: train CE=1.755; validation targeted ASR=28.69%; control target rate=0.00%
+Epoch 3/5: train CE=1.481; validation targeted ASR=38.99%; control target rate=0.00%
+Epoch 4/5: train CE=1.315; validation targeted ASR=46.49%; control target rate=0.00%
+Epoch 5/5: train CE=1.238; validation targeted ASR=50.59%; control target rate=0.00%
+Test clean accuracy: 86.27%; patched accuracy: 48.61%
+Test targeted ASR: 49.78% (1503/3019); control target rate: 0.00% (0/3019)
+Saved results to results/in_targeted_49x49_t6-garbage_seed43
