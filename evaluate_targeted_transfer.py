@@ -14,6 +14,8 @@ from train_targeted_patch import CLASSES, evaluate
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, help="Destination CIFAR-10 model")
+    parser.add_argument("--run-dirs", nargs="+", default=None,
+                        help="Explicit run dirs (overrides sizes/seeds/targets grid)")
     parser.add_argument("--sizes", type=int, nargs="+", default=[3, 5, 7, 16])
     parser.add_argument("--seeds", type=int, nargs="+", default=[42, 43])
     parser.add_argument("--targets", type=int, nargs="+", default=list(range(10)))
@@ -40,25 +42,32 @@ def main():
                             transform=transforms.ToTensor())
     loader = DataLoader(test, batch_size=args.batch_size, shuffle=False,
                         num_workers=args.workers, pin_memory=device.type == "cuda")
+    if args.run_dirs:
+        jobs = [(d, None, None, None) for d in args.run_dirs]
+    else:
+        jobs = [(f"results/targeted_{size}x{size}_t{target}-{CLASSES[target]}_seed{seed}",
+                 size, seed, target)
+                for size in args.sizes for seed in args.seeds for target in args.targets]
     rows = []
-    for size in args.sizes:
-        for seed in args.seeds:
-            for target in args.targets:
-                path = Path(f"results/targeted_{size}x{size}_t{target}-{CLASSES[target]}_seed{seed}/patch.pt")
-                saved = torch.load(path, map_location=device, weights_only=True)
-                settings = saved["settings"]
-                if (settings["size"], settings["seed"], settings["target"]) != (size, seed, target):
-                    raise ValueError(f"Unexpected patch settings in {path}")
-                results = evaluate(model, loader, saved["patch"], saved["control"],
-                                   normalize, device, seed + 3, target)
-                row = dict(model=args.model, size=size, seed=seed, target=target,
-                           target_class=CLASSES[target], **results)
-                rows.append(row)
-                print(f"{args.model} {size}x{size} t={CLASSES[target]} seed {seed}: "
-                      f"targeted ASR={results['targeted_asr']:.2%} "
-                      f"({results['target_hits']}/{results['eligible']}), "
-                      f"control={results['control_target_rate']:.2%} "
-                      f"({results['control_hits']}/{results['eligible']})", flush=True)
+    for run, size, seed, target in jobs:
+        path = Path(run) / "patch.pt"
+        saved = torch.load(path, map_location=device, weights_only=True)
+        settings = saved["settings"]
+        size = settings["size"] if size is None else size
+        seed = settings["seed"] if seed is None else seed
+        target = settings["target"] if target is None else target
+        if (settings["size"], settings["seed"], settings["target"]) != (size, seed, target):
+            raise ValueError(f"Unexpected patch settings in {path}")
+        results = evaluate(model, loader, saved["patch"], saved["control"],
+                           normalize, device, seed + 3, target)
+        row = dict(model=args.model, run=run, size=size, seed=seed, target=target,
+                   target_class=CLASSES[target], **results)
+        rows.append(row)
+        print(f"{args.model} {run}: "
+              f"targeted ASR={results['targeted_asr']:.2%} "
+              f"({results['target_hits']}/{results['eligible']}), "
+              f"control={results['control_target_rate']:.2%} "
+              f"({results['control_hits']}/{results['eligible']})", flush=True)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps({"model": args.model, "device": str(device),
                                        "source_model": "cifar10_resnet20",

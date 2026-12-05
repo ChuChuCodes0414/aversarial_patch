@@ -1,0 +1,9 @@
+Device: cuda; training 16x16 patch toward horse (tv=0, levels=4)
+Using cache found in /home/mathe/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+Epoch 1/5: train loss=0.131; validation targeted ASR=99.80%
+Epoch 2/5: train loss=0.006; validation targeted ASR=99.91%
+Epoch 3/5: train loss=0.004; validation targeted ASR=99.89%
+Epoch 4/5: train loss=0.003; validation targeted ASR=99.98%
+Epoch 5/5: train loss=0.003; validation targeted ASR=99.98%
+Test targeted_asr: 99.93%; TV=0.945; colors=58
+Saved results to results/simple_t7_16x16_l4_seed43

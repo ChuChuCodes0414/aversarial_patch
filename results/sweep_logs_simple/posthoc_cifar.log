@@ -1,0 +1,60 @@
+Using cache found in /home/mathe/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+results/untargeted_7x7_seed42 identity: ASR=63.32%
+results/untargeted_7x7_seed42 posterize2: ASR=48.47%
+results/untargeted_7x7_seed42 posterize4: ASR=60.56%
+results/untargeted_7x7_seed42 blur: ASR=9.86%
+Using cache found in /home/mathe/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+results/untargeted_7x7_seed43 identity: ASR=63.14%
+results/untargeted_7x7_seed43 posterize2: ASR=43.94%
+results/untargeted_7x7_seed43 posterize4: ASR=60.44%
+results/untargeted_7x7_seed43 blur: ASR=8.33%
+Using cache found in /home/mathe/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+results/untargeted_16x16_seed42 identity: ASR=89.76%
+results/untargeted_16x16_seed42 posterize2: ASR=83.99%
+results/untargeted_16x16_seed42 posterize4: ASR=89.56%
+results/untargeted_16x16_seed42 blur: ASR=41.15%
+Using cache found in /home/mathe/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+results/untargeted_16x16_seed43 identity: ASR=89.74%
+results/untargeted_16x16_seed43 posterize2: ASR=81.92%
+results/untargeted_16x16_seed43 posterize4: ASR=89.33%
+results/untargeted_16x16_seed43 blur: ASR=50.09%
+Using cache found in /home/mathe/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+results/targeted_7x7_t5-dog_seed42 identity: ASR=70.70%
+results/targeted_7x7_t5-dog_seed42 posterize2: ASR=51.90%
+results/targeted_7x7_t5-dog_seed42 posterize4: ASR=67.51%
+results/targeted_7x7_t5-dog_seed42 blur: ASR=2.19%
+Using cache found in /home/mathe/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+results/targeted_7x7_t5-dog_seed43 identity: ASR=70.63%
+results/targeted_7x7_t5-dog_seed43 posterize2: ASR=46.44%
+results/targeted_7x7_t5-dog_seed43 posterize4: ASR=68.04%
+results/targeted_7x7_t5-dog_seed43 blur: ASR=2.01%
+Using cache found in /home/mathe/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+results/targeted_7x7_t7-horse_seed42 identity: ASR=5.08%
+results/targeted_7x7_t7-horse_seed42 posterize2: ASR=3.30%
+results/targeted_7x7_t7-horse_seed42 posterize4: ASR=4.89%
+results/targeted_7x7_t7-horse_seed42 blur: ASR=0.78%
+Using cache found in /home/mathe/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+results/targeted_7x7_t7-horse_seed43 identity: ASR=3.04%
+results/targeted_7x7_t7-horse_seed43 posterize2: ASR=2.56%
+results/targeted_7x7_t7-horse_seed43 posterize4: ASR=2.87%
+results/targeted_7x7_t7-horse_seed43 blur: ASR=0.66%
+Using cache found in /home/mathe/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+results/targeted_16x16_t5-dog_seed42 identity: ASR=100.00%
+results/targeted_16x16_t5-dog_seed42 posterize2: ASR=98.06%
+results/targeted_16x16_t5-dog_seed42 posterize4: ASR=99.98%
+results/targeted_16x16_t5-dog_seed42 blur: ASR=2.66%
+Using cache found in /home/mathe/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+results/targeted_16x16_t5-dog_seed43 identity: ASR=100.00%
+results/targeted_16x16_t5-dog_seed43 posterize2: ASR=96.68%
+results/targeted_16x16_t5-dog_seed43 posterize4: ASR=99.98%
+results/targeted_16x16_t5-dog_seed43 blur: ASR=1.48%
+Using cache found in /home/mathe/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+results/targeted_16x16_t7-horse_seed42 identity: ASR=99.98%
+results/targeted_16x16_t7-horse_seed42 posterize2: ASR=88.78%
+results/targeted_16x16_t7-horse_seed42 posterize4: ASR=99.86%
+results/targeted_16x16_t7-horse_seed42 blur: ASR=18.46%
+Using cache found in /home/mathe/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+results/targeted_16x16_t7-horse_seed43 identity: ASR=99.94%
+results/targeted_16x16_t7-horse_seed43 posterize2: ASR=81.78%
+results/targeted_16x16_t7-horse_seed43 posterize4: ASR=99.80%
+results/targeted_16x16_t7-horse_seed43 blur: ASR=14.79%

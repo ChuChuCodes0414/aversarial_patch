@@ -5,6 +5,8 @@ The clean baselines, untargeted size sweep, untargeted transfer evaluation,
 sweep, targeted transfer evaluation, and the ImageNet (Imagenette) untargeted
 and targeted sweeps with transfer evaluation are complete. The transform
 robustness and patch-augmentation defense extensions are also complete.
+The visual-simplicity extension (constrained training + post-hoc evals) is
+complete as well.
 
 ## Completed work
 
@@ -91,6 +93,23 @@ Rotation and scaling have yet to be evaluated.
   See [clean](results/defense_clean.json) and
   [patch-augmented](results/defense_patchaug.json) evals. The retrained
   clean accuracy trails the 92.59% pretrained baseline by ~3.6 points.
+
+- **Simplicity-constrained training.** 48 CIFAR runs (7x7/16x16,
+  untargeted + dog/horse targets, TV weights 1.0/3.0 and 2/4-level palettes,
+  both seeds). At 16x16 all variants keep ~95-96% ASR; at 7x7, TV costs
+  little (44.06%/36.35%) while palettes cost more (23.99%/28.79%).
+  The unconstrained setting reproduces the baseline patch bit-exactly.
+- **Post-hoc simplicity.** Posterize-4 is nearly free on CIFAR (71.28% to
+  70.23%) and cheap on ImageNet (74.78% to 66.19%); posterize-2 costs more
+  (to 60.65% / 16.46%); blur destroys attacks (to 12.70% / 6.65%).
+  Attacks need sharp transitions, not precise colors.
+  See [CIFAR](results/visual_simple_cifar.json) and
+  [ImageNet](results/visual_simple_in.json).
+- **Constrained transfer.** On matched 7x7/16x16 runs, TV constraints raise
+  targeted VGG transfer 8.46% to 22.98%/18.89% while palettes destroy it
+  (1.62%/3.41%, at control); untargeted transfer is roughly a wash.
+  See [untargeted](results/transfer_simple_vgg.json) and
+  [targeted](results/transfer_targeted_simple_vgg.json).
 
 ## Remaining work
 

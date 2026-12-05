@@ -20,7 +20,12 @@ from torchvision import datasets, transforms
 from evaluate import MEAN, STD
 from train_patch import locations, place_patch
 
-sys.path.insert(0, "/home/nren/Repos/Fa26/ECE661/HW4")
+# FP_layers.py is vendored at the repo root; keep teammate HW4 checkouts as
+# fallbacks for environments where it is missing.
+for _hw4_path in (Path(__file__).resolve().parent,
+                  Path("/home/nren/Repos/Fa26/ECE661/HW4"),
+                  Path(__file__).resolve().parent.parent / "Homework_4"):
+    sys.path.insert(0, str(_hw4_path))
 try:
     from FP_layers import STE
 except ImportError:

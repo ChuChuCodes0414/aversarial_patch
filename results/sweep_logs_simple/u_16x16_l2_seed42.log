@@ -1,0 +1,9 @@
+Device: cuda; training 16x16 patch untargeted (tv=0, levels=2)
+Using cache found in /home/mathe/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+Epoch 1/5: train loss=-10.274; validation ASR=88.37%
+Epoch 2/5: train loss=-11.108; validation ASR=87.91%
+Epoch 3/5: train loss=-11.141; validation ASR=88.33%
+Epoch 4/5: train loss=-11.230; validation ASR=88.23%
+Epoch 5/5: train loss=-11.157; validation ASR=88.67%
+Test untargeted_asr: 88.70%; TV=0.950; colors=8
+Saved results to results/simple_u_16x16_l2_seed42

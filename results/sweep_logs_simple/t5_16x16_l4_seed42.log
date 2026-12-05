@@ -1,0 +1,9 @@
+Device: cuda; training 16x16 patch toward dog (tv=0, levels=4)
+Using cache found in /home/mathe/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+Epoch 1/5: train loss=0.203; validation targeted ASR=99.71%
+Epoch 2/5: train loss=0.006; validation targeted ASR=99.91%
+Epoch 3/5: train loss=0.004; validation targeted ASR=99.87%
+Epoch 4/5: train loss=0.004; validation targeted ASR=99.96%
+Epoch 5/5: train loss=0.003; validation targeted ASR=99.96%
+Test targeted_asr: 99.90%; TV=0.921; colors=47
+Saved results to results/simple_t5_16x16_l4_seed42

@@ -1,0 +1,38 @@
+results/in_untargeted_49x49_seed42 identity: ASR=54.55%
+results/in_untargeted_49x49_seed42 posterize2: ASR=2.30%
+results/in_untargeted_49x49_seed42 posterize4: ASR=21.85%
+results/in_untargeted_49x49_seed42 blur: ASR=2.10%
+WARNING: identity mismatch in results/in_untargeted_49x49_seed42: 0.545481393975192 vs 0.5481393975191967
+results/in_untargeted_49x49_seed43 identity: ASR=23.72%
+results/in_untargeted_49x49_seed43 posterize2: ASR=3.54%
+results/in_untargeted_49x49_seed43 posterize4: ASR=18.10%
+results/in_untargeted_49x49_seed43 blur: ASR=2.72%
+WARNING: identity mismatch in results/in_untargeted_49x49_seed43: 0.23715298287064382 vs 0.2327229769639693
+results/in_untargeted_112x112_seed42 identity: ASR=100.00%
+results/in_untargeted_112x112_seed42 posterize2: ASR=36.89%
+results/in_untargeted_112x112_seed42 posterize4: ASR=100.00%
+results/in_untargeted_112x112_seed42 blur: ASR=26.17%
+results/in_untargeted_112x112_seed43 identity: ASR=100.00%
+results/in_untargeted_112x112_seed43 posterize2: ASR=65.06%
+results/in_untargeted_112x112_seed43 posterize4: ASR=100.00%
+results/in_untargeted_112x112_seed43 blur: ASR=22.18%
+results/in_targeted_49x49_t9-parachute_seed42 identity: ASR=62.06%
+results/in_targeted_49x49_t9-parachute_seed42 posterize2: ASR=1.23%
+results/in_targeted_49x49_t9-parachute_seed42 posterize4: ASR=45.64%
+results/in_targeted_49x49_t9-parachute_seed42 blur: ASR=0.00%
+WARNING: identity mismatch in results/in_targeted_49x49_t9-parachute_seed42: 0.6205638474295191 vs 0.6218905472636815
+results/in_targeted_49x49_t9-parachute_seed43 identity: ASR=58.04%
+results/in_targeted_49x49_t9-parachute_seed43 posterize2: ASR=0.33%
+results/in_targeted_49x49_t9-parachute_seed43 posterize4: ASR=45.80%
+results/in_targeted_49x49_t9-parachute_seed43 blur: ASR=0.00%
+WARNING: identity mismatch in results/in_targeted_49x49_t9-parachute_seed43: 0.5804311774461028 vs 0.5800995024875621
+results/in_targeted_112x112_t9-parachute_seed42 identity: ASR=99.93%
+results/in_targeted_112x112_t9-parachute_seed42 posterize2: ASR=8.69%
+results/in_targeted_112x112_t9-parachute_seed42 posterize4: ASR=99.04%
+results/in_targeted_112x112_t9-parachute_seed42 blur: ASR=0.03%
+WARNING: identity mismatch in results/in_targeted_112x112_t9-parachute_seed42: 0.9993366500829187 vs 0.9986733001658374
+results/in_targeted_112x112_t9-parachute_seed43 identity: ASR=99.93%
+results/in_targeted_112x112_t9-parachute_seed43 posterize2: ASR=13.63%
+results/in_targeted_112x112_t9-parachute_seed43 posterize4: ASR=99.10%
+results/in_targeted_112x112_t9-parachute_seed43 blur: ASR=0.03%
+WARNING: identity mismatch in results/in_targeted_112x112_t9-parachute_seed43: 0.9993366500829187 vs 0.9996683250414594
