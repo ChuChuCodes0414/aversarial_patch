@@ -1,0 +1,6 @@
+exit=0 sparsity 0 15:38:03
+exit=0 sparsity 0.5 15:39:37
+exit=0 sparsity 0.8 15:41:07
+exit=1 sparsity 0.9 15:41:34
+exit=1 sparsity 0.95 15:42:00
+ALL DONE Sat Dec  5 15:42:00 EST 2026

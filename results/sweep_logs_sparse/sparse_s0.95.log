@@ -1,0 +1,33 @@
+Using cache found in /home/mathe/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+results/untargeted_3x3_seed42 untargeted: ASR 8.52% -> 0.00% (clean acc 10.00%)
+results/untargeted_3x3_seed43 untargeted: ASR 11.64% -> 0.00% (clean acc 10.00%)
+results/untargeted_5x5_seed42 untargeted: ASR 25.28% -> 0.00% (clean acc 10.00%)
+results/untargeted_5x5_seed43 untargeted: ASR 25.24% -> 0.00% (clean acc 10.00%)
+results/untargeted_7x7_seed42 untargeted: ASR 63.32% -> 0.00% (clean acc 10.00%)
+results/untargeted_7x7_seed43 untargeted: ASR 63.14% -> 0.00% (clean acc 10.00%)
+results/untargeted_16x16_seed42 untargeted: ASR 89.76% -> 0.00% (clean acc 10.00%)
+results/untargeted_16x16_seed43 untargeted: ASR 89.74% -> 0.00% (clean acc 10.00%)
+results/targeted_3x3_t0-airplane_seed42 targeted: ASR 2.94% -> 0.00% (clean acc 10.00%)
+results/targeted_3x3_t0-airplane_seed43 targeted: ASR 3.92% -> 0.00% (clean acc 10.00%)
+results/targeted_3x3_t1-automobile_seed42 targeted: ASR 0.45% -> 0.00% (clean acc 10.00%)
+results/targeted_3x3_t1-automobile_seed43 targeted: ASR 0.62% -> 0.00% (clean acc 10.00%)
+results/targeted_3x3_t2-bird_seed42 targeted: ASR 4.82% -> 0.00% (clean acc 10.00%)
+results/targeted_3x3_t2-bird_seed43 targeted: ASR 4.58% -> 0.00% (clean acc 10.00%)
+results/targeted_3x3_t3-cat_seed42 targeted: ASR 3.38% -> 0.00% (clean acc 10.00%)
+results/targeted_3x3_t3-cat_seed43 targeted: ASR 3.52% -> 0.00% (clean acc 10.00%)
+results/targeted_3x3_t4-deer_seed42 targeted: ASR 0.26% -> 0.00% (clean acc 10.00%)
+results/targeted_3x3_t4-deer_seed43 targeted: ASR 1.07% -> 0.00% (clean acc 10.00%)
+results/targeted_3x3_t5-dog_seed42 targeted: ASR 3.35% -> 0.00% (clean acc 10.00%)
+results/targeted_3x3_t5-dog_seed43 targeted: ASR 3.57% -> 0.00% (clean acc 10.00%)
+results/targeted_3x3_t6-frog_seed42 targeted: ASR 0.34% -> 0.00% (clean acc 10.00%)
+results/targeted_3x3_t6-frog_seed43 targeted: ASR 0.18% -> 0.00% (clean acc 10.00%)
+Traceback (most recent call last):
+  File "/home/mathe/ECE661/adversarial_patch/evaluate_defense.py", line 76, in <module>
+    main()
+    ~~~~^^
+  File "/home/mathe/ECE661/adversarial_patch/evaluate_defense.py", line 61, in main
+    results = evaluate_targeted(*args_fn, target)
+  File "/home/mathe/ECE661/adversarial_patch/train_targeted_patch.py", line 60, in evaluate
+    stats["targeted_asr"] = stats["target_hits"] / n
+                            ~~~~~~~~~~~~~~~~~~~~~^~~
+ZeroDivisionError: division by zero

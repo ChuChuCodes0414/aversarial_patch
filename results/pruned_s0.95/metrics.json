@@ -1,0 +1,6 @@
+{
+  "target_sparsity": 0.95,
+  "prunable_params": 270896,
+  "zero_params": 257351,
+  "achieved_sparsity": 0.9499992617092906
+}

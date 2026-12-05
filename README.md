@@ -6,7 +6,8 @@ sweep, targeted transfer evaluation, and the ImageNet (Imagenette) untargeted
 and targeted sweeps with transfer evaluation are complete. The transform
 robustness and patch-augmentation defense extensions are also complete.
 The visual-simplicity extension (constrained training + post-hoc evals) is
-complete as well.
+complete as well. The sparsity extension (prune-only hub ResNet-20) is
+complete too.
 
 ## Completed work
 
@@ -110,6 +111,18 @@ Rotation and scaling have yet to be evaluated.
   (1.62%/3.41%, at control); untargeted transfer is roughly a wash.
   See [untargeted](results/transfer_simple_vgg.json) and
   [targeted](results/transfer_targeted_simple_vgg.json).
+
+- **Sparsity.** Global magnitude pruning of the hub ResNet-20 at 0/50/80/
+  90/95% sparsity, tested against all 88 CIFAR patches with no finetuning.
+  At 50% sparsity, clean accuracy is 87.16% and attacks fully survive
+  (untargeted 48.06%, targeted 33.71% vs 47.08%/34.74% dense). At 80% the
+  model degrades (29.84% clean) while untargeted ASR stays substantial
+  (38.94%); at 90%+ it collapses to chance (10.00%) and ASR is 0/undefined.
+  Pruning without retraining is not a defense.
+  See [0%](results/defense_sparse_s0.json), [50%](results/defense_sparse_s0.5.json),
+  [80%](results/defense_sparse_s0.8.json), [90%](results/defense_sparse_s0.9.json),
+  [95%](results/defense_sparse_s0.95.json). The 0% run reproduces source ASR
+  exactly.
 
 ## Remaining work
 

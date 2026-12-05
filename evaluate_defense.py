@@ -12,6 +12,16 @@ from train_patch import evaluate as evaluate_untargeted
 from train_targeted_patch import CLASSES, evaluate as evaluate_targeted
 
 
+def clean_accuracy(model, loader, normalize, device):
+    correct = total = 0
+    with torch.inference_mode():
+        for images, labels in loader:
+            images, labels = images.to(device), labels.to(device)
+            correct += (model(normalize(images)).argmax(1) == labels).sum().item()
+            total += labels.size(0)
+    return correct / total
+
+
 def run_dirs():
     runs = [(f"results/untargeted_{s}x{s}_seed{seed}", None)
             for s in (3, 5, 7, 16) for seed in (42, 43)]
@@ -53,20 +63,28 @@ def main():
         original = json.loads((Path(run) / "metrics.json").read_text())["test"]
         args_fn = (model, loader, saved["patch"], saved["control"], normalize, device,
                    settings["seed"] + 3)
-        if target is None:
-            results = evaluate_untargeted(*args_fn)
-            before = original["untargeted_asr"]
-            after = results["untargeted_asr"]
-        else:
-            results = evaluate_targeted(*args_fn, target)
-            before = original["targeted_asr"]
-            after = results["targeted_asr"]
+        try:
+            if target is None:
+                results = evaluate_untargeted(*args_fn)
+                after = results["untargeted_asr"]
+            else:
+                results = evaluate_targeted(*args_fn, target)
+                after = results["targeted_asr"]
+            acc = results["clean_accuracy"]
+        except ZeroDivisionError:
+            # No eligible images: model classifies nothing correctly. ASR is
+            # undefined, so record None rather than a misleading number.
+            results = {}
+            after = None
+            acc = clean_accuracy(model, loader, normalize, device)
+            results["clean_accuracy"] = acc
+        before = original["targeted_asr" if target is not None else "untargeted_asr"]
         row = dict(run=run, size=settings["size"], seed=settings["seed"], target=target,
                    asr_before=before, asr_after=after, **results)
         rows.append(row)
         kind = "targeted" if target is not None else "untargeted"
-        print(f"{run} {kind}: ASR {before:.2%} -> {after:.2%} "
-              f"(clean acc {results['clean_accuracy']:.2%})", flush=True)
+        tag = "n/a (no eligible)" if after is None else f"{after:.2%}"
+        print(f"{run} {kind}: ASR {before:.2%} -> {tag} (clean acc {acc:.2%})", flush=True)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps({"weights": str(args.weights), "device": str(device),
                                        "results": rows}, indent=2) + "\n")
