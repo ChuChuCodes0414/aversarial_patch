@@ -1,0 +1,2 @@
+model,clean,u5_asr,u7_asr,u16_asr
+resnet20_Nbits4_nofinetune,0.8970,0.6031,0.7302,0.9086

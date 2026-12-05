@@ -1,6 +1,14 @@
-"""Train a CIFAR-10 ResNet-20 from scratch, optionally with patch augmentation."""
+"""Train a CIFAR-10 ResNet-20 from scratch, optionally with patch augmentation.
+
+Quantization-fineturne mode (--quant-nbits N): start from pretrained hub
+weights, apply the HW4 STE linear dynamic-range quantizer to conv/linear
+weights on every forward (QAT-lite), and finetune briefly. Complements the
+from-scratch defenses: tests whether quantization alone dulls patches.
+Output format is identical so evaluate_defense.py works on both paths.
+"""
 import argparse
 import json
+import sys
 from pathlib import Path
 import random
 
@@ -11,6 +19,46 @@ from torchvision import datasets, transforms
 
 from evaluate import MEAN, STD
 from train_patch import locations, place_patch
+
+sys.path.insert(0, "/home/nren/Repos/Fa26/ECE661/HW4")
+try:
+    from FP_layers import STE
+except ImportError:
+    STE = None
+
+
+def quantize_state_dict(sd, nbits):
+    """Apply HW4 linear dynamic-range STE quantizer to conv/linear weights."""
+    out = {}
+    for k, v in sd.items():
+        if v.is_floating_point() and v.dim() >= 2 and "weight" in k:
+            with torch.no_grad():
+                out[k] = STE.apply(v, nbits)
+        else:
+            out[k] = v
+    return out
+
+
+def quantize_model_inplace(model, nbits):
+    """Wrap model forward so weights are STE-quantized on every pass (QAT-lite)."""
+    orig_forward = model.forward
+
+    def qforward(x):
+        saved = {}
+        with torch.no_grad():
+            for name, mod in model.named_modules():
+                if isinstance(mod, (torch.nn.Conv2d, torch.nn.Linear)):
+                    saved[name] = mod.weight.data.clone()
+                    mod.weight.data = STE.apply(mod.weight.data, nbits)
+        try:
+            return orig_forward(x)
+        finally:
+            with torch.no_grad():
+                for name, mod in model.named_modules():
+                    if name in saved:
+                        mod.weight.data = saved[name]
+    model.forward = qforward
+    return model
 
 
 def test_accuracy(model, loader, device):
@@ -28,13 +76,36 @@ def main():
     parser.add_argument("--patch-aug-p", type=float, default=0.0,
                         help="Probability of pasting a random patch on a training image")
     parser.add_argument("--patch-aug-sizes", type=int, nargs="+", default=[3, 5, 7, 16])
-    parser.add_argument("--epochs", type=int, default=200)
-    parser.add_argument("--batch-size", type=int, default=128)
-    parser.add_argument("--lr", type=float, default=0.1)
+    parser.add_argument("--epochs", type=int, default=None,
+                        help="Default 200 (from-scratch) or 20 (with --quant-nbits)")
+    parser.add_argument("--batch-size", type=int, default=None,
+                        help="Default 128 (from-scratch) or 256 (with --quant-nbits)")
+    parser.add_argument("--lr", type=float, default=None,
+                        help="Default 0.1 (from-scratch) or 0.002 (with --quant-nbits)")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--quant-nbits", type=int, default=0,
+                        help="If >0: quant-finetune mode. Load pretrained weights, "
+                             "STE-quantize conv/linear weights to this many bits on "
+                             "every forward, and finetune (defaults: --epochs 20, "
+                             "--lr 0.002 unless overridden). Patch-aug is skipped.")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    quant_mode = args.quant_nbits and args.quant_nbits > 0
+    # HW4 finetune schedule for quant mode; from-scratch schedule otherwise.
+    # Explicit flags always win.
+    if args.epochs is None:
+        args.epochs = 20 if quant_mode else 200
+    if args.batch_size is None:
+        args.batch_size = 256 if quant_mode else 128
+    if args.lr is None:
+        args.lr = 0.002 if quant_mode else 0.1
+    if quant_mode:
+        if STE is None:
+            parser.error("FP_layers.STE not importable; cannot run quant-finetune mode")
+        if args.quant_nbits < 1 or args.patch_aug_p != 0.0:
+            parser.error("Quant mode needs nbits>=1 and no patch augmentation "
+                         "(--patch-aug-p must stay 0)")
     if not 0 <= args.patch_aug_p <= 1 or args.epochs < 1 or args.batch_size < 1 \
             or args.lr <= 0 or args.workers < 0 \
             or any(not 1 <= s <= 32 for s in args.patch_aug_sizes):
@@ -44,10 +115,17 @@ def main():
     torch.manual_seed(args.seed)
     torch.backends.cudnn.benchmark = True
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    print(f"Device: {device}; patch-aug p={args.patch_aug_p} sizes={args.patch_aug_sizes}",
-          flush=True)
-    model = torch.hub.load("chenyaofo/pytorch-cifar-models:master", "cifar10_resnet20",
-                           pretrained=False, trust_repo=True).to(device).train()
+    if quant_mode:
+        print(f"Device: {device}; quant-finetune Nbits={args.quant_nbits} "
+              f"epochs={args.epochs}", flush=True)
+        model = torch.hub.load("chenyaofo/pytorch-cifar-models:master", "cifar10_resnet20",
+                               pretrained=True, trust_repo=True).to(device).train()
+        quantize_model_inplace(model, args.quant_nbits)
+    else:
+        print(f"Device: {device}; patch-aug p={args.patch_aug_p} sizes={args.patch_aug_sizes}",
+              flush=True)
+        model = torch.hub.load("chenyaofo/pytorch-cifar-models:master", "cifar10_resnet20",
+                               pretrained=False, trust_repo=True).to(device).train()
     mean = torch.tensor(MEAN, device=device).view(1, 3, 1, 1)
     std = torch.tensor(STD, device=device).view(1, 3, 1, 1)
 
@@ -65,7 +143,10 @@ def main():
     test_loader = DataLoader(test_set, shuffle=False, **options)
 
     optimizer = torch.optim.SGD(model.parameters(), lr=args.lr, momentum=0.9, weight_decay=5e-4)
-    scheduler = torch.optim.lr_scheduler.MultiStepLR(optimizer, milestones=[100, 150], gamma=0.1)
+    # From-scratch retraining uses milestones [100,150]; short quant finetunes skip it.
+    scheduler = None
+    if not quant_mode:
+        scheduler = torch.optim.lr_scheduler.MultiStepLR(optimizer, milestones=[100, 150], gamma=0.1)
     aug_rng = torch.Generator(device=device).manual_seed(args.seed + 1)
     history = []
     best_acc, best_state = 0.0, None
@@ -90,10 +171,15 @@ def main():
             optimizer.step()
             count += labels.size(0)
             loss_total += loss.item() * labels.size(0)
-        scheduler.step()
+        if scheduler is not None:
+            scheduler.step()
         acc = test_accuracy(model, test_loader, device)
         if acc > best_acc:
-            best_acc, best_state = acc, {k: v.cpu() for k, v in model.state_dict().items()}
+            best_acc = acc
+            best_raw = {k: v.cpu() for k, v in model.state_dict().items()}
+            # In quant mode the forward wrapper restores fp32 weights after each
+            # pass, so bake the quantizer into the saved checkpoint.
+            best_state = quantize_state_dict(best_raw, args.quant_nbits) if quant_mode else best_raw
         history.append(dict(epoch=epoch + 1, train_loss=loss_total / count, test_accuracy=acc))
         if (epoch + 1) % 10 == 0 or epoch + 1 == args.epochs:
             print(f"Epoch {epoch+1}/{args.epochs}: train loss={loss_total/count:.3f}; "

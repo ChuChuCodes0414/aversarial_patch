@@ -1,0 +1,9 @@
+dataset,size,mode,target,white_corner,white_center,denom,n,clean
+cifar100,3,untargeted,,0.0503,0.2680,597,1000,0.5970
+cifar100,5,untargeted,,0.1106,0.7621,597,1000,0.5970
+cifar100,7,untargeted,,0.2010,0.8844,597,1000,0.5970
+cifar100,16,untargeted,,0.9899,0.9899,597,1000,0.5970
+cifar100,5,targeted,0,,0.0034,588,1000,0.5970
+cifar100,5,targeted,50,,0.0017,595,1000,0.5970
+cifar100,16,targeted,0,,1.0000,588,1000,0.5970
+cifar100,16,targeted,50,,0.9882,595,1000,0.5970

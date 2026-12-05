@@ -1,0 +1,5 @@
+dataset,size,mode,target,white_corner,white_center,denom,n,clean
+imagenette160,8,untargeted,,0.0716,,489,500,0.9780
+imagenette160,16,untargeted,,0.3701,,489,500,0.9780
+imagenette160,32,untargeted,,0.7832,,489,500,0.9780
+imagenette160,64,untargeted,,1.0000,,489,500,0.9780
