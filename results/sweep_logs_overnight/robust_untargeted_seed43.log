@@ -1,0 +1,8 @@
+Device: cuda; training robust 7x7 patch untargeted (rot~U[-30,30], scale~U[0.75,1.25])
+Using cache found in /home/mathe/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+Epoch 1/5: train loss=0.625
+Epoch 2/5: train loss=0.788
+Epoch 3/5: train loss=0.783
+Epoch 4/5: train loss=0.854
+Epoch 5/5: train loss=0.798
+Saved results to results/robust_untargeted_7x7_seed43 (evaluate with evaluate_transform_robust.py)

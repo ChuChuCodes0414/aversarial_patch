@@ -1,0 +1,40 @@
+{
+  "settings": {
+    "target": 0,
+    "size": 7,
+    "epochs": 5,
+    "batch_size": 128,
+    "lr": 0.03,
+    "seed": 42,
+    "angle": 30,
+    "scale_lo": 0.75,
+    "scale_hi": 1.25,
+    "workers": 2,
+    "output": "results/robust_targeted_7x7_t0_seed42"
+  },
+  "model": "cifar10_resnet20",
+  "device": "cuda",
+  "placement": "random integer locations, EoT rotation/scale per batch",
+  "history": [
+    {
+      "epoch": 1,
+      "training_loss": 7.352828911675347
+    },
+    {
+      "epoch": 2,
+      "training_loss": 6.906968629201253
+    },
+    {
+      "epoch": 3,
+      "training_loss": 6.726130805460612
+    },
+    {
+      "epoch": 4,
+      "training_loss": 6.737901687198215
+    },
+    {
+      "epoch": 5,
+      "training_loss": 6.609722867668999
+    }
+  ]
+}

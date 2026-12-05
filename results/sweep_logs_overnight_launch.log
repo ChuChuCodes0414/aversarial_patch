@@ -1,0 +1,13 @@
+exit=0 transform vanilla 01:40:07
+exit=0 robust untargeted seed=42 01:40:38
+exit=0 robust targeted t=0 seed=42 01:41:07
+exit=0 robust targeted t=5 seed=42 01:41:36
+exit=0 robust untargeted seed=43 01:42:05
+exit=0 robust targeted t=0 seed=43 01:42:33
+exit=0 robust targeted t=5 seed=43 01:43:03
+exit=0 transform robust 01:43:44
+exit=0 defense clean 02:00:09
+exit=0 defense patchaug 02:17:44
+exit=0 defense eval clean 02:19:11
+exit=0 defense eval patchaug 02:20:37
+ALL DONE Sat Dec  5 02:20:37 EST 2026

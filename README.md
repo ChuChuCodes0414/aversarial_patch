@@ -3,7 +3,8 @@
 The clean baselines, untargeted size sweep, untargeted transfer evaluation,
 7x7 ensemble experiment, class-specific random controls, targeted size/class
 sweep, targeted transfer evaluation, and the ImageNet (Imagenette) untargeted
-and targeted sweeps with transfer evaluation are complete.
+and targeted sweeps with transfer evaluation are complete. The transform
+robustness and patch-augmentation defense extensions are also complete.
 
 ## Completed work
 
@@ -71,6 +72,25 @@ Rotation and scaling have yet to be evaluated.
   [untargeted MobileNetV2](results/transfer_in_mobilenet_v2.json),
   [targeted VGG-16](results/transfer_targeted_in_vgg16.json), and
   [targeted MobileNetV2](results/transfer_targeted_in_mobilenet_v2.json).
+
+- **Transform robustness.** 24 vanilla CIFAR patches were re-evaluated
+  under rotation (0/15/30/45 deg) and scale (0.75x/1x/1.25x). Targeted ASR
+  collapses from 68.72% to 6.04% at 45 deg and to 10.39% at 0.75x; the
+  identity transform reproduces original metrics exactly.
+  See [the results](results/transform_vanilla.json).
+- **Robust retraining (EoT-lite).** Six 7x7 patches trained with per-batch
+  random rotation/scale trade peak ASR for flatter curves: on matched runs,
+  identity ASR drops 52.36% to 37.78%, but robust patches win at every
+  off-identity transform (30 deg: 12.56% to 19.95%; 0.75x: 6.39% to 13.48%).
+  See [the results](results/transform_robust.json).
+- **Patch-augmentation defense.** From-scratch ResNet-20s were trained with
+  (89.68% clean) and without (89.00% clean) random-patch augmentation, then
+  tested against all 88 CIFAR patches. Augmentation cuts mean untargeted
+  ASR 47.08% to 8.22% and targeted ASR 34.74% to 1.11% (16x16: 99.04% to
+  4.57%), far beyond the retraining-only control (28.64%/17.39%).
+  See [clean](results/defense_clean.json) and
+  [patch-augmented](results/defense_patchaug.json) evals. The retrained
+  clean accuracy trails the 92.59% pretrained baseline by ~3.6 points.
 
 ## Remaining work
 

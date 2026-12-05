@@ -1,0 +1,8 @@
+Device: cuda; training robust 7x7 patch toward dog (rot~U[-30,30], scale~U[0.75,1.25])
+Using cache found in /home/mathe/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+Epoch 1/5: train loss=5.548
+Epoch 2/5: train loss=4.259
+Epoch 3/5: train loss=3.965
+Epoch 4/5: train loss=3.371
+Epoch 5/5: train loss=3.431
+Saved results to results/robust_targeted_7x7_t5_seed43 (evaluate with evaluate_transform_robust.py)
