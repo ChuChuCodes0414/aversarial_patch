@@ -1,0 +1,23 @@
+Device: cuda; patch-aug p=0.5 sizes=[3, 5, 7, 16]
+Using cache found in /home/mathe/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+Epoch 10/200: train loss=0.667; val acc=75.76% (best 75.92%)
+Epoch 20/200: train loss=0.582; val acc=80.96% (best 80.96%)
+Epoch 30/200: train loss=0.550; val acc=77.18% (best 81.80%)
+Epoch 40/200: train loss=0.537; val acc=74.16% (best 81.80%)
+Epoch 50/200: train loss=0.528; val acc=78.60% (best 81.80%)
+Epoch 60/200: train loss=0.515; val acc=79.64% (best 81.88%)
+Epoch 70/200: train loss=0.514; val acc=79.62% (best 81.88%)
+Epoch 80/200: train loss=0.509; val acc=77.22% (best 81.88%)
+Epoch 90/200: train loss=0.505; val acc=81.58% (best 84.48%)
+Epoch 100/200: train loss=0.503; val acc=66.60% (best 84.48%)
+Epoch 110/200: train loss=0.226; val acc=91.48% (best 91.62%)
+Epoch 120/200: train loss=0.207; val acc=91.14% (best 91.78%)
+Epoch 130/200: train loss=0.214; val acc=90.92% (best 91.78%)
+Epoch 140/200: train loss=0.204; val acc=91.00% (best 91.78%)
+Epoch 150/200: train loss=0.210; val acc=90.04% (best 91.78%)
+Epoch 160/200: train loss=0.118; val acc=93.16% (best 93.18%)
+Epoch 170/200: train loss=0.114; val acc=93.08% (best 93.26%)
+Epoch 180/200: train loss=0.109; val acc=93.34% (best 93.42%)
+Epoch 190/200: train loss=0.095; val acc=93.28% (best 93.42%)
+Epoch 200/200: train loss=0.088; val acc=93.20% (best 93.42%)
+Best validation accuracy: 93.42%; saved to results/defended_patchaug_seed43

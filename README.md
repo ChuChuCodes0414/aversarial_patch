@@ -93,7 +93,10 @@ Rotation and scaling have yet to be evaluated.
   retraining-only control (28.65%/17.57%).
   See [clean](results/defense_clean.json) and
   [patch-augmented](results/defense_patchaug.json) evals. Checkpoints were
-  selected on a 5k train-split validation set in eval mode.
+  selected on a 5k train-split validation set in eval mode. Seed-43 reruns
+  replicate the defense (patch-aug 4.93%/0.57% at 92.07% clean; control
+  31.43%/21.59% at 91.90% clean); see [clean s43](results/defense_clean_seed43.json)
+  and [patch-aug s43](results/defense_patchaug_seed43.json).
 - **Quantization defense.** 4-bit finetuning keeps 91.84% clean and defends
   nothing (untargeted 44.51%, targeted 33.97%); 2-bit finetuning partially
   defends (untargeted 32.91%, targeted 13.95%) at 83.69% clean.
@@ -112,7 +115,8 @@ Rotation and scaling have yet to be evaluated.
   (to 60.65% / 16.46%); blur destroys attacks (to 12.70% / 6.65%).
   Attacks need sharp transitions, not precise colors.
   See [CIFAR](results/visual_simple_cifar.json) and
-  [ImageNet](results/visual_simple_in.json).
+  [ImageNet](results/visual_simple_in.json). ImageNet identity checks match
+  within 0.4pp (GPU batch-size nondeterminism; CIFAR matches exactly).
 - **Constrained transfer.** On matched 7x7/16x16 runs, TV constraints raise
   targeted VGG transfer 8.46% to 22.98%/18.89% while palettes destroy it
   (1.62%/3.41%, at control); untargeted transfer is roughly a wash.
@@ -137,6 +141,14 @@ Rotation and scaling have yet to be evaluated.
   [80%](results/defense_sparse_ft_s0.8.json),
   [90%](results/defense_sparse_ft_s0.9.json),
   [95%](results/defense_sparse_ft_s0.95.json).
+
+- **ImageNet ensemble.** Two 49x49 patches trained jointly on ResNet-50
+  and VGG-16. Joint training collapses onto VGG-16: 100.00% ASR on VGG-16
+  in both seeds (vs 9.65% single-model transfer), while ResNet-50 falls to
+  ~6% (vs 39.04% single-model) and held-out MobileNetV2 stays at control
+  (~4.6% vs 4.91% transfer, controls ~4.2%).
+  See [seed 42](results/ensemble_in_49x49_seed42/metrics.json) and
+  [seed 43](results/ensemble_in_49x49_seed43/metrics.json).
 
 ## Remaining work
 

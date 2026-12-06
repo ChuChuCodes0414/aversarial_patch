@@ -1,0 +1,7 @@
+exit=0 train defended clean s43 20:48:10
+exit=0 train defended patchaug s43 21:07:20
+exit=0 eval clean s43 21:09:03
+exit=0 eval patchaug s43 21:10:45
+exit=0 ensemble in49 seed=42 21:20:47
+exit=0 ensemble in49 seed=43 21:30:53
+ALL DONE Sat Dec  5 21:30:53 EST 2026

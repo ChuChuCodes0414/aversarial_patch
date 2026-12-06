@@ -1,0 +1,9 @@
+Training 49x49 seed 43 on cuda (amp=True) against ('resnet50', 'vgg16'); held out mobilenet_v2
+Epoch 1/5: mean CE=25.161, resnet50 val ASR=3.75%, vgg16 val ASR=100.00%
+Epoch 2/5: mean CE=52.089, resnet50 val ASR=4.10%, vgg16 val ASR=100.00%
+Epoch 3/5: mean CE=57.211, resnet50 val ASR=4.57%, vgg16 val ASR=100.00%
+Epoch 4/5: mean CE=59.080, resnet50 val ASR=4.57%, vgg16 val ASR=100.00%
+Epoch 5/5: mean CE=59.773, resnet50 val ASR=4.10%, vgg16 val ASR=100.00%
+resnet50 test: ASR=6.20% (210/3386), control=2.13% (72/3386)
+vgg16 test: ASR=100.00% (3219/3219), control=9.26% (298/3219)
+mobilenet_v2 test: ASR=4.94% (146/2956), control=4.30% (127/2956)
