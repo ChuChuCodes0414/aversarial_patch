@@ -1,0 +1,17 @@
+exit=0 train defended clean 18:42:51
+exit=0 train defended patchaug 18:58:36
+exit=0 train quant Nb4 19:00:19
+exit=0 train quant Nb2 19:02:05
+exit=0 finetune 0.5 19:03:16
+exit=0 finetune 0.8 19:04:28
+exit=0 finetune 0.9 19:05:41
+exit=0 finetune 0.95 19:06:52
+exit=0 eval clean 19:08:21
+exit=0 eval patchaug 19:09:49
+exit=0 eval quant Nb4 19:11:18
+exit=0 eval quant Nb2 19:12:46
+exit=0 eval sparsity-ft 0.5 19:14:14
+exit=0 eval sparsity-ft 0.8 19:15:43
+exit=0 eval sparsity-ft 0.9 19:17:11
+exit=0 eval sparsity-ft 0.95 19:18:39
+ALL DONE Sat Dec  5 19:18:39 EST 2026

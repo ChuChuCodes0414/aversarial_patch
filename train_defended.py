@@ -14,7 +14,7 @@ import random
 
 import torch
 import torch.nn.functional as F
-from torch.utils.data import DataLoader
+from torch.utils.data import DataLoader, Subset
 from torchvision import datasets, transforms
 
 from evaluate import MEAN, STD
@@ -66,7 +66,30 @@ def quantize_model_inplace(model, nbits):
     return model
 
 
-def test_accuracy(model, loader, device):
+VAL_SIZE = 5000
+VAL_SEED = 42
+
+
+def make_train_val_loaders(batch_size, workers, device):
+    """Keep model selection inside the CIFAR-10 training split."""
+    train_transform = transforms.Compose([
+        transforms.RandomCrop(32, padding=4),
+        transforms.RandomHorizontalFlip(),
+        transforms.ToTensor(),
+        transforms.Normalize(MEAN, STD),
+    ])
+    val_transform = transforms.Compose([transforms.ToTensor(), transforms.Normalize(MEAN, STD)])
+    augmented = datasets.CIFAR10("data", train=True, download=True, transform=train_transform)
+    clean = datasets.CIFAR10("data", train=True, download=False, transform=val_transform)
+    order = torch.randperm(len(clean), generator=torch.Generator().manual_seed(VAL_SEED)).tolist()
+    train = Subset(augmented, order[VAL_SIZE:])
+    validation = Subset(clean, order[:VAL_SIZE])
+    options = dict(batch_size=batch_size, num_workers=workers, pin_memory=device.type == "cuda")
+    return DataLoader(train, shuffle=True, **options), DataLoader(validation, shuffle=False, **options)
+
+
+def classification_accuracy(model, loader, device):
+    model.eval()
     correct = total = 0
     with torch.inference_mode():
         for images, labels in loader:
@@ -134,18 +157,7 @@ def main():
     mean = torch.tensor(MEAN, device=device).view(1, 3, 1, 1)
     std = torch.tensor(STD, device=device).view(1, 3, 1, 1)
 
-    train_transform = transforms.Compose([
-        transforms.RandomCrop(32, padding=4),
-        transforms.RandomHorizontalFlip(),
-        transforms.ToTensor(),
-        transforms.Normalize(MEAN, STD),
-    ])
-    test_transform = transforms.Compose([transforms.ToTensor(), transforms.Normalize(MEAN, STD)])
-    train_set = datasets.CIFAR10(root="data", train=True, download=True, transform=train_transform)
-    test_set = datasets.CIFAR10(root="data", train=False, download=True, transform=test_transform)
-    options = dict(batch_size=args.batch_size, num_workers=args.workers, pin_memory=device.type == "cuda")
-    train_loader = DataLoader(train_set, shuffle=True, **options)
-    test_loader = DataLoader(test_set, shuffle=False, **options)
+    train_loader, val_loader = make_train_val_loaders(args.batch_size, args.workers, device)
 
     optimizer = torch.optim.SGD(model.parameters(), lr=args.lr, momentum=0.9, weight_decay=5e-4)
     # From-scratch retraining uses milestones [100,150]; short quant finetunes skip it.
@@ -154,7 +166,7 @@ def main():
         scheduler = torch.optim.lr_scheduler.MultiStepLR(optimizer, milestones=[100, 150], gamma=0.1)
     aug_rng = torch.Generator(device=device).manual_seed(args.seed + 1)
     history = []
-    best_acc, best_state = 0.0, None
+    best_acc, best_state, best_epoch = -1.0, None, 0
     for epoch in range(args.epochs):
         model.train()
         loss_total = count = 0
@@ -178,24 +190,25 @@ def main():
             loss_total += loss.item() * labels.size(0)
         if scheduler is not None:
             scheduler.step()
-        acc = test_accuracy(model, test_loader, device)
+        acc = classification_accuracy(model, val_loader, device)
         if acc > best_acc:
-            best_acc = acc
-            best_raw = {k: v.cpu() for k, v in model.state_dict().items()}
+            best_acc, best_epoch = acc, epoch + 1
+            best_raw = {k: v.to("cpu", copy=True) for k, v in model.state_dict().items()}
             # In quant mode the forward wrapper restores fp32 weights after each
             # pass, so bake the quantizer into the saved checkpoint.
             best_state = quantize_state_dict(best_raw, args.quant_nbits) if quant_mode else best_raw
-        history.append(dict(epoch=epoch + 1, train_loss=loss_total / count, test_accuracy=acc))
+        history.append(dict(epoch=epoch + 1, train_loss=loss_total / count, validation_accuracy=acc))
         if (epoch + 1) % 10 == 0 or epoch + 1 == args.epochs:
             print(f"Epoch {epoch+1}/{args.epochs}: train loss={loss_total/count:.3f}; "
-                  f"test acc={acc:.2%} (best {best_acc:.2%})", flush=True)
+                  f"val acc={acc:.2%} (best {best_acc:.2%})", flush=True)
 
     settings = vars(args).copy()
     settings["output"] = str(settings["output"])
+    settings.update(validation_size=VAL_SIZE, validation_seed=VAL_SEED)
     torch.save(dict(state_dict=best_state, settings=settings), args.output / "model.pt")
     (args.output / "metrics.json").write_text(json.dumps(dict(
-        settings=settings, best_test_accuracy=best_acc, history=history), indent=2) + "\n")
-    print(f"Best test accuracy: {best_acc:.2%}; saved to {args.output}")
+        settings=settings, best_validation_accuracy=best_acc, best_epoch=best_epoch, history=history), indent=2) + "\n")
+    print(f"Best validation accuracy: {best_acc:.2%}; saved to {args.output}")
 
 
 if __name__ == "__main__":

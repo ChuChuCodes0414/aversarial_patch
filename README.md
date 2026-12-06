@@ -87,13 +87,20 @@ Rotation and scaling have yet to be evaluated.
   off-identity transform (30 deg: 12.56% to 19.95%; 0.75x: 6.39% to 13.48%).
   See [the results](results/transform_robust.json).
 - **Patch-augmentation defense.** From-scratch ResNet-20s were trained with
-  (89.68% clean) and without (89.00% clean) random-patch augmentation, then
+  (92.46% clean) and without (91.74% clean) random-patch augmentation, then
   tested against all 88 CIFAR patches. Augmentation cuts mean untargeted
-  ASR 47.08% to 8.22% and targeted ASR 34.74% to 1.11% (16x16: 99.04% to
-  4.57%), far beyond the retraining-only control (28.64%/17.39%).
+  ASR 47.08% to 4.97% and targeted ASR 34.74% to 0.54%, far beyond the
+  retraining-only control (28.65%/17.57%).
   See [clean](results/defense_clean.json) and
-  [patch-augmented](results/defense_patchaug.json) evals. The retrained
-  clean accuracy trails the 92.59% pretrained baseline by ~3.6 points.
+  [patch-augmented](results/defense_patchaug.json) evals. Checkpoints were
+  selected on a 5k train-split validation set in eval mode.
+- **Quantization defense.** 4-bit finetuning keeps 91.84% clean and defends
+  nothing (untargeted 44.51%, targeted 33.97%); 2-bit finetuning partially
+  defends (untargeted 32.91%, targeted 13.95%) at 83.69% clean.
+  See [4-bit](results/defense_quant_Nb4.json) and
+  [2-bit](results/defense_quant_Nb2.json) evals. Note the 4-bit run's
+  train-split validation saturates near 99% (pretrained memorization), so
+  its epoch-2 checkpoint pick is arbitrary; test metrics stand regardless.
 
 - **Simplicity-constrained training.** 48 CIFAR runs (7x7/16x16,
   untargeted + dog/horse targets, TV weights 1.0/3.0 and 2/4-level palettes,
@@ -123,9 +130,9 @@ Rotation and scaling have yet to be evaluated.
   [80%](results/defense_sparse_s0.8.json), [90%](results/defense_sparse_s0.9.json),
   [95%](results/defense_sparse_s0.95.json). The 0% run reproduces source ASR
   exactly. After 20-epoch masked finetuning, clean accuracy recovers to
-  92.40%/91.45%/89.23%/84.45% and ASR returns to near-dense levels
-  (untargeted 46.12%/46.38%/42.67%/35.62%, targeted 34.03%/32.77%/27.31%/
-  14.85%): sparsity is not a defense.
+  92.29%/91.31%/89.14%/84.20% and ASR returns to near-dense levels
+  (untargeted 46.36%/46.74%/42.82%/34.54%, targeted 33.86%/32.86%/25.94%/
+  13.34%): sparsity is not a defense.
   See [50%](results/defense_sparse_ft_s0.5.json),
   [80%](results/defense_sparse_ft_s0.8.json),
   [90%](results/defense_sparse_ft_s0.9.json),

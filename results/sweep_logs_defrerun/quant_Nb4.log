@@ -1,0 +1,5 @@
+Device: cuda; quant-finetune Nbits=4 epochs=20
+Using cache found in /home/mathe/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+Epoch 10/20: train loss=0.019; val acc=99.58% (best 99.64%)
+Epoch 20/20: train loss=0.020; val acc=99.14% (best 99.64%)
+Best validation accuracy: 99.64%; saved to results/quant_Nb4_seed42
